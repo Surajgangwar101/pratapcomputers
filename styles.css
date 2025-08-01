@@ -1,0 +1,1130 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Using 'Poppins' first since it's linked, then fallbacks */
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    color: #333;
+    /* Adjusted gradient for better contrast and modern feel */
+    background: linear-gradient(to bottom, #f0f4f8, #d9e2ec, #c8d7e0);
+    overflow-x: hidden; /* Prevent horizontal scroll due to animations */
+}
+
+/* Base Container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* --- Header Section --- */
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Stronger shadow */
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0 1rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.logo-img {
+    height: 55px;
+    border-radius: 8px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.logo-img:hover {
+    transform: scale(1.05);
+}
+
+.logo-text {
+    font-size: 1.5rem; /* Slightly larger for prominence */
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700; /* Bolder */
+    letter-spacing: 1px; /* More prominent spacing */
+    color: #f1c40f; /* Original golden color */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-toggle {
+    display: none; /* Hidden by default for desktop */
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.3s;
+}
+
+.nav-toggle:hover {
+    color: #f39c12;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    transition: all 0.4s ease-in-out; /* Smoother transition */
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.6rem 1rem; /* Slightly more padding */
+    border-radius: 6px; /* Slightly more rounded */
+    transition: background 0.3s, color 0.3s, transform 0.2s;
+    font-size: 1.05rem;
+}
+
+.nav-links a:hover {
+    background-color: #f39c12; /* Golden-orange */
+    color: #2c3e50; /* Dark text on hover */
+    transform: translateY(-2px); /* Slight lift on hover */
+}
+
+/* === Scroll margin top fix for sections === */
+/* Ensures content isn't hidden behind sticky header when linking to sections */
+section {
+    scroll-margin-top: 75px; /* Adjust based on your header's height */
+}
+
+/* --- Marquee Section --- */
+/* New styles for marquee containers */
+.marquee-container {
+    background-color: #3498db; /* Blue background */
+    color: rgb(35, 24, 235);
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative; /* For absolute positioning of marquee text if needed */
+    z-index: 50; /* Above regular content but below header */
+}
+
+.marquee-container.top-marquee {
+    background-color: #fefdfd; /* Green for top marquee */
+}
+
+.marquee-container.bottom-marquee {
+    background-color: #f4fa4e; /* Red for bottom marquee */
+}
+
+.marquee-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 0 20px; /* Space between repeated text */
+    display: inline-block; /* Essential for marquee content */
+}
+
+.marquee-separator {
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0 10px;
+}
+
+
+/* --- Hero Section --- */
+.home-section {
+    position: relative;
+    padding-bottom: 0; /* Remove extra padding from the section itself */
+}
+
+.hero {
+    background: url('/assets/images/hero-bg.jpg') center/cover no-repeat;
+    height: 90vh; /* Takes 90% of viewport height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    padding: 2rem 1rem; /* Added general padding */
+    margin-bottom: 0;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Slightly darker overlay */
+    z-index: 1;
+}
+
+.hero-info {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px; /* Add some padding inside the info box */
+    background: rgba(0, 0, 0, 0.3); /* Semi-transparent background for readability */
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.hero-logo {
+    height: 180px; /* Slightly larger logo */
+    margin-bottom: 1.5rem;
+    border-radius: 15px; /* Rounded corners for the logo */
+}
+
+.hero-title {
+    font-size: 3.5rem; /* Larger title */
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Text shadow for better readability */
+}
+
+.hero-address, .hero-recognized {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.btn-apply {
+    display: inline-block;
+    margin-top: 1.5rem; /* More space above button */
+    padding: 0.9rem 2.5rem; /* Larger button */
+    background-color: #e67e22; /* Orange */
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 1.1rem; /* Larger font */
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+    transition: all 0.3s ease-in-out;
+    letter-spacing: 0.5px;
+}
+
+.btn-apply:hover {
+    background-color: #d35400; /* Darker orange on hover */
+    transform: scale(1.08) translateY(-3px); /* More pronounced effect */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+/* --- About Section --- */
+.about-section {
+    padding: 80px 20px; /* Adjusted padding */
+    background: linear-gradient(to right, #f8f9fa, #e9ecef); /* Lighter, subtle gradient */
+}
+
+.section-title {
+    font-size: 2.8rem; /* Consistent large title size */
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #2c3e50;
+    font-weight: 700; /* Bolder */
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 10px; /* Space for the underline */
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px; /* Wider underline */
+    height: 5px; /* Thicker underline */
+    background-color: #e67e22; /* Orange color */
+    margin: 0.75rem auto 0; /* Centered with more space */
+    border-radius: 3px;
+}
+
+.about-intro {
+    text-align: center;
+    margin-bottom: 3rem; /* More space below intro */
+    font-size: 1.2rem; /* Slightly larger font */
+    font-style: normal; /* Removed italic unless specifically desired */
+    color: #444; /* Darker gray for better readability */
+    max-width: 900px; /* Wider text block */
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+}
+
+.institute-values {
+    display: flex;
+    gap: 2rem; /* Increased gap */
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 4rem; /* More space below values */
+}
+
+.value-box {
+    background-color: #ffffff; /* White background */
+    padding: 2rem; /* More padding */
+    border-radius: 12px; /* Slightly more rounded */
+    width: 100%;
+    max-width: 280px; /* Wider boxes */
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08); /* Initial shadow */
+    border: 1px solid #e0e0e0; /* Light border */
+}
+
+.value-box:hover {
+    transform: translateY(-8px); /* More pronounced lift */
+    background-color: #f5f5f5; /* Light background on hover */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15); /* Stronger shadow on hover */
+}
+
+.value-box i {
+    font-size: 3rem; /* Larger icons */
+    color: #3498db; /* Blue color for icons */
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.value-box:hover i {
+    transform: scale(1.1);
+}
+
+.value-box h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.value-box p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Founders Section */
+.founders-section {
+    display: flex;
+    gap: 2.5rem; /* Increased gap */
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.founder-card {
+    text-align: center;
+    background-color: #ffffff; /* White background */
+    padding: 1.5rem; /* More padding */
+    border-radius: 12px;
+    width: 100%;
+    max-width: 220px; /* Wider cards */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1); /* Stronger initial shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.founder-card:hover {
+    transform: translateY(-12px); /* More pronounced lift */
+    background-color: #fcfcfc;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2); /* Stronger shadow on hover */
+}
+
+.founder-img {
+    width: 100%;
+    height: 220px; /* Taller images */
+    object-fit: cover;
+    border-radius: 12px; /* Consistent rounded corners */
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid #3498db; /* Blue border */
+}
+
+.founder-img:hover {
+    transform: scale(1.03); /* Slight scale */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.founder-card h4 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.founder-card .role {
+    font-weight: 500; /* Less bold, more readable */
+    color: #555;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* --- Courses Section --- */
+.courses-section {
+    padding: 90px 20px;
+    background: linear-gradient(to right, #d0e4f7, #a9d1f7); /* Lighter blue gradient */
+    color: #2c3e50;
+}
+
+/* Re-defined section-title to ensure consistency for this section */
+.courses-section .section-title {
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: #34495e;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.courses-section .section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 5px;
+    background-color: #2980b9; /* Blue underline for courses */
+    margin: 0.75rem auto 0;
+    border-radius: 3px;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.course-card {
+    background: white;
+    border-radius: 18px; /* More rounded */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1); /* Stronger shadow */
+    padding: 30px 25px 40px; /* More padding */
+    transition: all 0.4s ease-in-out; /* Smoother transitions */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+}
+
+.course-card:hover {
+    box-shadow: 0 18px 40px rgba(52, 152, 219, 0.5); /* More pronounced blue shadow */
+    transform: translateY(-15px); /* Stronger lift */
+}
+
+.course-link {
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+}
+
+.course-img {
+    width: 100%;
+    height: 180px; /* Taller images */
+    object-fit: cover;
+    border-radius: 15px; /* Consistent rounded corners */
+    margin-bottom: 20px; /* More space below image */
+    transition: transform 0.4s ease;
+    border: 2px solid #3498db; /* Blue border */
+}
+
+.course-link:hover .course-img {
+    transform: scale(1.06); /* More scale */
+}
+
+.course-name {
+    font-size: 1.8rem; /* Larger course name */
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #2980b9;
+}
+
+.course-card p {
+    font-size: 1.15rem; /* Slightly larger text */
+    margin: 8px 0; /* More vertical spacing */
+    color: #555;
+    flex-grow: 1;
+}
+
+.enroll-btn {
+    margin-top: 25px; /* More space above button */
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    padding: 14px 35px; /* Larger button */
+    font-size: 1.1rem; /* Larger font */
+    font-weight: 600;
+    border-radius: 35px; /* More rounded */
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(41, 128, 185, 0.4); /* Stronger shadow */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s;
+    letter-spacing: 0.5px;
+}
+
+.enroll-btn:hover {
+    background-color: #1c5980;
+    box-shadow: 0 10px 25px rgba(28, 89, 128, 0.7);
+    transform: translateY(-3px); /* Lift effect */
+}
+
+/* Responsive tweak for Courses */
+@media (max-width: 480px) {
+    .course-img {
+        height: 160px; /* Adjusted height for small screens */
+    }
+    .enroll-btn {
+        width: 90%; /* Wider button */
+        padding: 12px 0;
+    }
+}
+
+/* --- Gallery Section --- */
+.gallery-section {
+    padding: 90px 20px;
+    background: linear-gradient(to right, #fdfefe, #ecf0f1); /* Light subtle gradient */
+    color: #2c3e50;
+}
+
+/* Re-defined section-title for gallery consistency */
+.gallery-section .section-title {
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: #34495e;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.gallery-section .section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 5px;
+    background-color: #2ecc71; /* Green underline for gallery */
+    margin: 0.75rem auto 0;
+    border-radius: 3px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Larger min width */
+    gap: 25px; /* Consistent gap */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 18px; /* More rounded */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12); /* Stronger initial shadow */
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px; /* Taller images */
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+    border-radius: 18px;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.15); /* More pronounced zoom */
+}
+
+/* Optional caption overlay */
+.gallery-item::after {
+    content: attr(alt); /* Using alt text as content */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(41, 128, 185, 0.8); /* Darker blue overlay */
+    color: #fff;
+    font-size: 1.1rem; /* Slightly larger font */
+    padding: 12px 15px; /* More padding */
+    border-radius: 0 0 18px 18px;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(100%); /* Start off-screen */
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+    transform: translateY(0); /* Slide up on hover */
+}
+
+/* Responsive tweaks for Gallery */
+@media (max-width: 600px) {
+    .gallery-item img {
+        height: 160px; /* Adjusted height for smaller screens */
+    }
+}
+
+/* --- Institute Services Portal Section --- */
+#institute-services {
+    padding: 100px 0; /* More vertical padding for the section */
+    background: linear-gradient(to right, #e9f0f6, #f3f7fb); /* Subtle gradient background */
+}
+
+/* Section Heading (using Bootstrap's text utilities, so direct CSS is minimal) */
+/* The classes like display-4, fw-bold, text-primary, lead, text-muted are from Bootstrap.
+   I'll define specific styles for `.section-title` if you want a consistent custom look across sections.
+   For now, I'm assuming you want to leverage Bootstrap's utility classes here. */
+
+/* Service Card Styling */
+.service-card {
+    background-color: #ffffff;
+    border-radius: 15px; /* More rounded */
+    transition: all 0.4s ease-in-out; /* Smooth transitions for hover effects */
+    display: flex; /* Use flexbox for centering content */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 240px; /* Ensure consistent card height */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* Initial subtle shadow */
+    border: 1px solid #dcdcdc; /* Lighter border */
+    text-decoration: none; /* Ensure link decoration is gone */
+    color: inherit; /* Inherit text color */
+}
+
+.service-card:hover {
+    transform: translateY(-12px) scale(1.03); /* Lift and slightly enlarge on hover */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); /* More pronounced shadow on hover */
+    border-color: #007bff; /* Highlight border on hover */
+}
+
+.service-card .card-body {
+    width: 100%;
+    padding: 30px; /* More padding inside card body */
+}
+
+/* Icon Circle Styling */
+.icon-circle {
+    width: 90px; /* Larger icon circle */
+    height: 90px;
+    background-color: #007bff; /* Primary blue background for icon */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px; /* More space below icon */
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Shadow for icon circle */
+}
+
+.service-card:hover .icon-circle {
+    background-color: #0056b3; /* Darker blue on hover */
+    transform: rotate(8deg); /* Slight rotation on icon */
+}
+
+.icon-circle i {
+    font-size: 45px; /* Larger icon size */
+    color: #ffffff;
+}
+
+/* Card Title and Text */
+.service-card .card-title {
+    font-size: 1.6rem; /* Larger title */
+    margin-bottom: 12px;
+    color: #2c3e50; /* Darker text for custom feel */
+    font-weight: 600; /* Bolder */
+}
+
+.service-card .card-text {
+    font-size: 1rem; /* Consistent body text size */
+    color: #666; /* Slightly darker muted text */
+    line-height: 1.6;
+}
+
+/* Responsive adjustments for Services */
+@media (max-width: 767.98px) {
+    .service-card {
+        min-height: 200px; /* Adjust height for smaller screens */
+    }
+    .icon-circle {
+        width: 75px;
+        height: 75px;
+    }
+    .icon-circle i {
+        font-size: 38px;
+    }
+    .service-card .card-title {
+        font-size: 1.4rem;
+    }
+}
+
+
+/* --- Contact Section --- */
+.contact-premium {
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    padding: 100px 20px; /* More padding */
+    position: relative;
+    background: url('/assets/images/contact-bg.jpg') center/cover no-repeat; /* Example background image */
+    background-attachment: fixed; /* Parallax effect */
+}
+
+/* The overlay is now on the contact-premium itself for simpler structure */
+.contact-premium::before { /* Using ::before for the overlay */
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Darker overlay for better text visibility */
+    z-index: 1;
+}
+
+.contact-content-container {
+    position: relative;
+    z-index: 2; /* Ensure content is above the overlay */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 50px; /* Increased gap */
+    max-width: 1200px;
+    margin: auto;
+}
+
+.contact-info-box, .contact-form-box {
+    background: rgba(255, 255, 255, 0.15); /* Slightly less transparent */
+    backdrop-filter: blur(15px); /* Stronger blur effect */
+    border-radius: 18px; /* More rounded */
+    padding: 40px; /* More padding */
+    width: 100%;
+    max-width: 550px; /* Wider boxes */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Stronger shadow */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
+}
+
+.contact-info-box h2,
+.contact-form-box h2 {
+    font-size: 30px; /* Larger headings */
+    margin-bottom: 25px; /* More space below heading */
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+}
+
+.contact-info-box .info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px; /* More space between info items */
+    font-size: 17px;
+    color: #ecf0f1; /* Lighter text for info */
+}
+
+.contact-info-box .info i {
+    margin-right: 15px; /* More space for icon */
+    font-size: 24px; /* Larger icons */
+    color: #00e0ff; /* Bright blue for icons */
+}
+
+.contact-info-box a {
+    color: #00e0ff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.contact-info-box a:hover {
+    color: #a3f7ff;
+}
+
+.map-embed {
+    margin-top: 30px; /* More space above map */
+    border-radius: 15px; /* Rounded corners for map container */
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.map-embed iframe {
+    display: block;
+    width: 100%;
+    border: none;
+    height: 350px; /* Taller map */
+}
+
+
+.contact-form-box form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 25px; /* More space between form groups */
+}
+
+.floating-label input,
+.floating-label textarea {
+    width: 100%;
+    padding: 16px 15px; /* More padding */
+    background: rgba(255, 255, 255, 0.1); /* Slightly more visible background */
+    border: 1px solid rgba(255, 255, 255, 0.4); /* Clearer border */
+    border-radius: 10px; /* More rounded */
+    color: white;
+    font-size: 16px;
+    outline: none; /* Remove default outline */
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.floating-label input:focus,
+.floating-label textarea:focus {
+    border-color: #00e0ff; /* Highlight border on focus */
+    box-shadow: 0 0 8px rgba(0, 224, 255, 0.5); /* Glow effect on focus */
+}
+
+.floating-label label {
+    position: absolute;
+    top: 16px; /* Align with initial padding */
+    left: 15px; /* Align with initial padding */
+    color: rgba(255, 255, 255, 0.7); /* Slightly darker label */
+    font-size: 15px;
+    transition: 0.3s ease-out; /* Smoother transition */
+    pointer-events: none;
+}
+
+.floating-label input:focus + label,
+.floating-label input:not(:placeholder-shown) + label,
+.floating-label textarea:focus + label,
+.floating-label textarea:not(:placeholder-shown) + label {
+    top: -12px; /* Move higher */
+    left: 10px;
+    font-size: 13px; /* Smaller font when active */
+    background: #2c3e50; /* Darker background for label bubble */
+    padding: 2px 8px; /* More padding for the label bubble */
+    border-radius: 5px;
+    color: #00e0ff;
+}
+
+.contact-form-box button {
+    padding: 15px; /* Larger button */
+    background: #00e0ff;
+    color: #000;
+    border: none;
+    border-radius: 10px; /* More rounded */
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 224, 255, 0.3);
+}
+
+.contact-form-box button:hover {
+    background: #00b4d8;
+    transform: translateY(-3px); /* Lift effect */
+    box-shadow: 0 8px 20px rgba(0, 224, 255, 0.5);
+}
+
+
+/* --- Footer Styles --- */
+.footer {
+    background: #1a2a3a; /* Darker, more modern background */
+    color: #dee2e6; /* Lighter text for better contrast */
+    padding: 50px 20px 20px; /* More padding */
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle separator */
+    padding-bottom: 30px;
+    margin-bottom: 20px;
+}
+
+.footer-about,
+.footer-links,
+.footer-contact {
+    flex: 1 1 280px; /* Adjusted flex-basis */
+    margin: 15px; /* More margin */
+}
+
+.footer-about h2 {
+    font-size: 26px; /* Larger heading */
+    margin-bottom: 15px;
+    color: #0ff0fc; /* Bright blue for headings */
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.footer-about p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    font-size: 20px; /* Larger sub-headings */
+    margin-bottom: 15px;
+    color: #0ff0fc;
+    font-weight: 600;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin: 10px 0; /* More spacing */
+}
+
+.footer-links ul li a {
+    color: #dee2e6;
+    text-decoration: none;
+    transition: 0.3s ease-in-out;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+}
+
+.footer-links ul li a i {
+    margin-right: 10px; /* More space */
+    color: #0ff0fc;
+    font-size: 1rem;
+}
+
+.footer-links ul li a:hover {
+    color: #00e0ff; /* Brighter on hover */
+    transform: translateX(5px); /* Slide effect */
+}
+
+.footer-contact p {
+    margin: 10px 0;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: flex-start;
+}
+
+.footer-contact i {
+    margin-right: 10px;
+    color: #0ff0fc;
+    font-size: 1rem;
+    margin-top: 2px; /* Adjust alignment for icons */
+}
+
+.social-icons {
+    margin-top: 20px;
+    display: flex; /* Use flex for easier alignment */
+    gap: 15px; /* Space between icons */
+}
+
+.social-icons a {
+    color: #dee2e6;
+    font-size: 22px; /* Larger icons */
+    transition: 0.3s ease-in-out;
+    padding: 8px; /* Padding for click area */
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.social-icons a:hover {
+    color: #00e0ff;
+    background-color: rgba(0, 224, 255, 0.1);
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 4px 10px rgba(0, 224, 255, 0.3);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 15px 0 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Consistent border style */
+    margin-top: 0; /* Already added margin via footer-container padding-bottom */
+    font-size: 0.9rem;
+    color: #b0b0b0;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) { /* Adjust for smaller desktops/large tablets */
+    .hero-title {
+        font-size: 3rem;
+    }
+    .nav-links {
+        gap: 0.8rem;
+    }
+    .value-box, .founder-card {
+        max-width: 220px;
+    }
+    .course-card, .gallery-item, .service-card {
+        min-width: 250px;
+    }
+}
+
+@media (max-width: 768px) { /* Tablet and smaller */
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+    .logo {
+        margin-bottom: 1rem;
+    }
+    .nav-toggle {
+        display: block;
+        position: absolute;
+        right: 1rem;
+        top: 1.5rem;
+    }
+    .nav-links {
+        display: none; /* Hidden by default */
+        flex-direction: column;
+        width: 100%;
+        background-color: #34495e; /* Darker background for mobile menu */
+        position: static; /* No longer absolute */
+        padding: 1rem 0;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-links.show { /* This class will be toggled by JavaScript */
+        display: flex;
+    }
+    .nav-links a {
+        width: 100%;
+        text-align: center;
+        padding: 0.8rem 0;
+        border-radius: 0; /* No rounded corners for full-width links */
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    .hero-address, .hero-recognized {
+        font-size: 1rem;
+    }
+    .btn-apply {
+        padding: 0.6rem 2rem;
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+    .about-intro {
+        font-size: 1rem;
+    }
+    .institute-values,
+    .founders-section {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem; /* Reduced gap for mobile */
+    }
+    .value-box, .founder-card {
+        max-width: 85%; /* Take more width on smaller screens */
+        padding: 1.2rem;
+    }
+    .founder-img {
+        height: 180px;
+    }
+
+    .courses-grid, .gallery-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+        gap: 20px;
+    }
+    .course-card {
+        padding: 20px;
+    }
+    .course-img {
+        height: 150px;
+    }
+    .gallery-item img {
+        height: 160px;
+    }
+
+    .contact-content-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+    .contact-info-box, .contact-form-box {
+        padding: 30px;
+        max-width: 90%;
+    }
+    .contact-info-box h2, .contact-form-box h2 {
+        font-size: 24px;
+    }
+    .map-embed iframe {
+        height: 250px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-about,
+    .footer-links,
+    .footer-contact {
+        margin-bottom: 25px;
+    }
+    .footer-links ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    .footer-links ul li {
+        margin: 0; /* Remove individual item margin when wrapping */
+    }
+    .social-icons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) { /* Extra small screens */
+    .hero-title {
+        font-size: 2rem;
+    }
+    .hero-address, .hero-recognized {
+        font-size: 0.9rem;
+    }
+    .section-title {
+        font-size: 1.8rem;
+    }
+    .about-intro {
+        font-size: 0.9rem;
+    }
+    .value-box i {
+        font-size: 2.5rem;
+    }
+    .value-box h3 {
+        font-size: 1.2rem;
+    }
+    .founder-img {
+        height: 160px;
+    }
+    .course-name {
+        font-size: 1.4rem;
+    }
+    .enroll-btn {
+        font-size: 0.9rem;
+    }
+    .gallery-item img {
+        height: 140px;
+    }
+}

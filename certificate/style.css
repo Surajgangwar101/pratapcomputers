@@ -1,0 +1,297 @@
+/* General Body and Page Setup for Certificate */
+body {
+    font-family: 'Montserrat', sans-serif; /* Keep a professional, readable font */
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5; /* Light grey background for overall page */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to start, not center, to allow padding/margin */
+    min-height: 100vh; /* Full viewport height */
+    box-sizing: border-box;
+    color: #333;
+    padding: 20px; /* Padding around the certificate on screen, for visual appeal */
+}
+
+/* Certificate Container - Designed for A4 Portrait */
+.certificate-container {
+    width: 210mm; /* A4 width */
+    height: 297mm; /* A4 height */
+    padding: 20mm; /* Internal padding for content */
+    box-sizing: border-box;
+    background: #ffffff; /* White background for the certificate itself */
+    border: 1px solid #ddd; /* Simple outer border as requested */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Soft shadow for screen view */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Distribute space between sections vertically */
+    position: relative;
+    overflow: hidden; /* Hide anything that goes outside */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><pattern id="pattern-diagonal" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M-1 1l2 -2M0 10l10 -10M9 11l2 -2" stroke="%23f0f0f0" stroke-width="0.8"/></pattern></defs><rect x="0" y="0" width="100%" height="100%" fill="url(%23pattern-diagonal)"/></svg>');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-blend-mode: overlay; /* Blend subtle pattern */
+}
+
+/* Inner Decorative Border */
+.certificate-container::before {
+    content: '';
+    position: absolute;
+    top: 5mm; /* 5mm from the top of the container */
+    left: 5mm; /* 5mm from the left of the container */
+    right: 5mm; /* 5mm from the right of the container */
+    bottom: 5mm; /* 5mm from the bottom of the container */
+    border: 2mm solid #457b9d; /* Stronger inner border in blue accent */
+    pointer-events: none; /* Allows clicks to pass through */
+    z-index: 0; /* Ensure it's behind the content */
+}
+
+
+/* Header Section */
+.institute-header {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center;
+    margin-bottom: 15mm;
+    position: relative;
+    z-index: 1;
+    text-align: center; /* Ensure text is centered if it wraps */
+    flex-direction: column; /* Stack logo and text vertically for better centering */
+}
+
+.institute-logo {
+    width: 25mm;
+    height: auto;
+    max-height: 25mm;
+    object-fit: contain;
+    margin-bottom: 5mm; /* Space below logo */
+}
+
+.institute-info {
+    text-align: center;
+}
+
+.institute-info h1 {
+    font-family: 'Montserrat', sans-serif; /* Professional font */
+    font-size: 10mm; /* Large and prominent */
+    color: #1d3557; /* Dark blue */
+    margin: 0;
+    line-height: 1.2;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.institute-info .tagline {
+    font-size: 3.5mm;
+    color: #555;
+    margin-top: 2mm;
+    letter-spacing: 0.3px;
+    font-style: italic;
+}
+
+/* Certificate Number (moved to a specific corner) */
+.certificate-no {
+    position: absolute; /* Position absolutely within certificate-container */
+    top: 25mm; /* Adjust based on header content */
+    right: 25mm; /* Adjust for padding */
+    font-size: 3mm;
+    color: #666;
+    text-align: right;
+    z-index: 1;
+}
+
+.certificate-no span {
+    font-weight: 600;
+    color: #333;
+    display: block;
+    margin-top: 1mm;
+}
+
+/* Certificate Title Section */
+.certificate-title {
+    text-align: center;
+    margin-bottom: 10mm;
+    position: relative;
+    z-index: 1;
+}
+
+.certificate-title h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 7mm;
+    color: #e63946; /* Red accent */
+    margin: 0;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid #a8dadc;
+    display: inline-block;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.certificate-title p {
+    font-size: 4mm;
+    color: #555;
+    margin-top: 5mm;
+    font-style: italic;
+}
+
+/* Student Name Box */
+.student-name-box {
+    text-align: center;
+    margin-bottom: 10mm;
+    position: relative;
+    z-index: 1;
+}
+
+.student-photo {
+    width: 35mm;
+    height: 35mm;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #457b9d;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    margin-bottom: 5mm;
+    background-color: #eee;
+}
+
+.student-name-box h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10mm;
+    color: #1d3557;
+    margin: 0;
+    line-height: 1.2;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Certificate Details Section */
+.certificate-details {
+    font-size: 4mm;
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 15mm;
+    position: relative;
+    z-index: 1;
+}
+
+.certificate-details p {
+    margin-bottom: 1.5mm;
+}
+
+.certificate-details span {
+    font-weight: 600;
+    color: #1d3557;
+    border-bottom: 1px solid #a8dadc;
+    padding-bottom: 0.5mm;
+    white-space: nowrap; /* Prevent critical info from wrapping */
+}
+
+.certificate-details .course-name-highlight {
+    font-size: 5mm;
+    font-weight: 700;
+    color: #e63946;
+    margin: 6mm 0;
+    text-transform: uppercase;
+}
+
+.certificate-details .course-name-highlight span {
+    border-bottom: 2px solid #e63946;
+    padding-bottom: 1mm;
+}
+
+.certificate-details .issue-date {
+    font-size: 3.5mm;
+    color: #777;
+    margin-top: 10mm;
+    font-style: italic;
+}
+
+/* Footer Section */
+.certificate-footer {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    margin-top: auto; /* Push to the bottom to fill remaining space */
+    position: relative;
+    z-index: 1;
+    padding-top: 10mm;
+}
+
+.signature-block {
+    text-align: center;
+    width: 30%;
+}
+
+.signature-img {
+    max-width: 100%;
+    height: 15mm;
+    object-fit: contain;
+    margin-bottom: 2mm;
+}
+
+.signature-block hr {
+    border: none;
+    border-top: 1px solid #333;
+    margin: 3mm auto 2mm auto;
+    width: 70%;
+}
+
+.signature-block p {
+    font-size: 3mm;
+    color: #555;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.stamp-block {
+    text-align: center;
+    width: 30%;
+    position: relative;
+    top: -10mm; /* Adjust stamp position up */
+}
+
+.stamp-img {
+    max-width: 100%;
+    height: 25mm;
+    opacity: 0.7;
+    object-fit: contain;
+}
+
+.website-info {
+    text-align: center;
+    font-size: 2.8mm;
+    color: #999;
+    margin-top: 5mm;
+    position: relative;
+    z-index: 1;
+}
+
+/* Media Query for Print (Optimized for A4) */
+@media print {
+    body {
+        margin: 0;
+        padding: 0;
+        background: none;
+        -webkit-print-color-adjust: exact; /* Ensures background colors/images print */
+        print-color-adjust: exact;
+    }
+    .certificate-container {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        border: none; /* Only the inner border from ::before will show */
+        box-shadow: none;
+        page-break-after: always;
+        padding: 20mm; /* Consistent padding for print */
+    }
+    /* Ensure all elements are visible on print */
+    .institute-header, .certificate-title, .student-name-box, .certificate-details, .certificate-footer, .website-info, .certificate-no {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .certificate-container::before {
+        display: block; /* Ensure the decorative border is always shown */
+    }
+}

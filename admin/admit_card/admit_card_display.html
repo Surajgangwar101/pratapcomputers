@@ -1,0 +1,229 @@
+<?php
+include('../config/db.php');
+
+// Check if student ID is provided in the URL
+if (isset($_GET['id'])) {
+    $student_id = $_GET['id'];
+
+    // Fetch student details from the database
+    $sql = "SELECT * FROM students WHERE id = $student_id";
+    $result = mysqli_query($conn, $sql);
+
+    if (mysqli_num_rows($result) === 1) {
+        $student = mysqli_fetch_assoc($result);
+    } else {
+        // Redirect or display error if student not found
+        echo "<script>alert('Student not found!'); window.location.href='view_students.php';</script>";
+        exit();
+    }
+} else {
+    // Redirect or display error if student ID is not provided
+    echo "<script>alert('No student ID provided!'); window.location.href='view_students.php';</script>";
+    exit();
+}
+
+// You would typically fetch exam details as well
+$exam_name = "Semester Examination 2025";
+$exam_date = "2025-07-28";
+$exam_time = "10:00 AM to 01:00 PM";
+$exam_venue = "Institute Examination Hall";
+
+$institute_name = "Pratap Computer Institute";
+$institute_address = "Near Honda Agency, Bisalpur Road, Bhuta, Bareilly - 243126";
+$institute_contact = "Phone: +91-XXXXXXXXXX, Email: info@pratapinstitute.com";
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Admit Card - <?php echo $student['name']; ?></title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Align to top for single page */
+            min-height: 100vh;
+        }
+        .admit-card {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 794px; /* A4 Width in pixels (approx.) */
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .institute-logo {
+            max-width: 150px;
+            margin-bottom: 10px;
+        }
+        .institute-name {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 5px;
+        }
+        .institute-info {
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .admit-card-title {
+            font-size: 1.6em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .student-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .student-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 5px;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 1px solid #ddd;
+        }
+        .student-info-table {
+            width: 100%;
+        }
+        .student-info-table td {
+            padding: 8px;
+            text-align: left;
+            font-size: 0.95em;
+        }
+        .label {
+            font-weight: bold;
+            width: 30%;
+        }
+        .exam-details {
+            text-align: left;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+        .exam-details div {
+            margin-bottom: 8px;
+        }
+        .qr-code {
+            margin: 20px auto;
+            max-width: 100px;
+        }
+        .signature-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #555;
+        }
+        .signature-line {
+            border-top: 1px solid #ccc;
+            width: 150px;
+            margin-top: 10px;
+        }
+        .instructions {
+            text-align: left;
+            margin-top: 30px;
+            font-size: 0.85em;
+            color: #777;
+        }
+        .instructions h4 {
+            margin-bottom: 10px;
+        }
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+                min-height: auto;
+            }
+            .admit-card {
+                box-shadow: none;
+                border: none;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admit-card">
+        <div class="header">
+            <img src="assets/images/Logo2.JPG" alt="Institute Logo" class="institute-logo">
+            <div class="institute-name"><?php echo $institute_name; ?></div>
+            <div class="institute-info"><?php echo $institute_address; ?> | <?php echo $institute_contact; ?></div>
+            <div class="admit-card-title">Student Admit Card</div>
+        </div>
+
+        <div class="student-section">
+            <img src="../uploads/photos/<?php echo $student['photo']; ?>" alt="Student Photo" class="student-photo">
+            <table class="student-info-table">
+                <tr><td class="label">Student Name</td><td>: <?php echo $student['name']; ?></td></tr>
+                <tr><td class="label">Roll Number</td><td>: <?php echo $student['roll_number']; ?></td></tr>
+                <tr><td class="label">Course</td><td>: <?php echo $student['course']; ?></td></tr>
+                <tr><td class="label">Father's Name</td><td>: <?php echo $student['father_name']; ?></td></tr>
+                <tr><td class="label">Date of Birth</td><td>: <?php echo $student['dob']; ?></td></tr>
+            </table>
+        </div>
+
+        <div class="exam-details">
+            <div><strong>Exam Name:</strong> <?php echo $exam_name; ?></div>
+            <div><strong>Date:</strong> <?php echo $exam_date; ?></div>
+            <div><strong>Time:</strong> <?php echo $exam_time; ?></div>
+            <div><strong>Venue:</strong> <?php echo $exam_venue; ?></div>
+        </div>
+
+        <div style="text-align: center;">
+            <img src="path/to/your/qrcode.png" alt="QR Code" class="qr-code">
+            <p style="font-size: 0.8em; color: #777;">(Scan for more details)</p>
+        </div>
+
+        <div class="signature-section">
+            <div>
+                Student's Signature
+                <div class="signature-line"></div>
+            </div>
+            <div>
+                Institute Director
+                <div class="signature-line"></div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h4>Instructions for Candidates:</h4>
+            <ol>
+                <li>Carry this admit card to the examination hall.</li>
+                <li>Report 15 minutes before the exam time.</li>
+                <li>No electronic devices are allowed.</li>
+                <li>Follow all instructions from invigilators.</li>
+                <li>Ensure all details on the admit card are correct. Contact the institute for any discrepancies.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <button onclick="window.print()" class="btn btn-primary mr-2"><i class="fas fa-print"></i> Print Admit Card</button>
+        <button onclick="downloadPDF()" class="btn btn-danger"><i class="fas fa-download"></i> Download as PDF</button>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            // This function will handle the PDF download using a PHP library like TCPDF.
+            // You'll need to include the TCPDF library and the necessary PHP code here or in a separate file.
+            window.location.href = 'generate_admit_card_pdf.php?id=<?php echo $student['id']; ?>';
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</body>
+</html>

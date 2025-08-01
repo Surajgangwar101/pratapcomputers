@@ -1,0 +1,958 @@
+<?php
+session_start();
+// Check if admin is logged in, if not, redirect to login page.
+if (!isset($_SESSION['admin_id'])) {
+    header('Location: ../../login.php');
+    exit();
+}
+
+// Prevent caching for security and to ensure fresh content
+header("Expires: Thu, 19 Nov 1981 08:52:00 GMT");
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache");
+
+// Prevent clickjacking
+header("Content-Security-Policy: frame-ancestors 'self'");
+
+// Database connection (Example - replace with your actual connection details)
+// Ideally, this would be in a separate config file and included.
+// include 'path/to/your/db_connection.php';
+$servername = "localhost";
+$username = "root"; // Your DB username
+$password = "";     // Your DB password
+$dbname = "pratap_computers"; // Your DB name
+
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+// --- Dynamic Data Fetching Examples (Uncomment and adapt as needed) ---
+
+// Example: Get total number of students
+$totalStudents = 0;
+$sqlStudents = "SELECT COUNT(*) AS total_students FROM students";
+$resultStudents = $conn->query($sqlStudents);
+if ($resultStudents && $resultStudents->num_rows > 0) {
+    $rowStudents = $resultStudents->fetch_assoc();
+    $totalStudents = $rowStudents['total_students'];
+}
+
+// Example: Get total number of teachers
+$totalTeachers = 0;
+$sqlTeachers = "SELECT COUNT(*) AS total_teachers FROM teachers";
+$resultTeachers = $conn->query($sqlTeachers);
+if ($resultTeachers && $resultTeachers->num_rows > 0) {
+    $rowTeachers = $resultTeachers->fetch_assoc();
+    $totalTeachers = $rowTeachers['total_teachers'];
+}
+
+// Example: Get total number of courses
+$totalCourses = 0;
+$sqlCourses = "SELECT COUNT(*) AS total_courses FROM courses";
+$resultCourses = $conn->query($sqlCourses);
+if ($resultCourses && $resultCourses->num_rows > 0) {
+    $rowCourses = $resultCourses->fetch_assoc();
+    $totalCourses = $rowCourses['total_courses'];
+}
+
+// Example: Get recent fee collections (simplified)
+$recentFees = 0;
+$sqlRecentFees = "SELECT SUM(amount_paid) AS total_fees_collected FROM fees WHERE payment_date >= CURDATE() - INTERVAL 30 DAY"; // Last 30 days
+$resultRecentFees = $conn->query($sqlRecentFees);
+if ($resultRecentFees && $resultRecentFees->num_rows > 0) {
+    $rowRecentFees = $resultRecentFees->fetch_assoc();
+    $recentFees = $rowRecentFees['total_fees_collected'] ?? 0; // Use null coalescing for safety
+}
+
+
+// Close the database connection
+$conn->close();
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratap Computer Institute - Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        /* --- CSS Variables for Easy Theming --- */
+        :root {
+            --primary-color: #007bff; /* Bootstrap Blue */
+            --secondary-color: #6c757d; /* Bootstrap Gray */
+            --info-color: #17a2b8; /* Bootstrap Cyan */
+            --success-color: #28a745; /* Bootstrap Green */
+            --warning-color: #ffc107; /* Bootstrap Yellow */
+            --danger-color: #dc3545; /* Bootstrap Red */
+
+            /* Gradient Background Colors */
+            --gradient-start-1: #6a11cb; /* Deep Purple */
+            --gradient-end-1: #2575fc; /* Bright Blue */
+            --gradient-start-2: #fc6767; /* Coral */
+            --gradient-end-2: #ec008c; /* Magenta */
+            --gradient-start-3: #2AF598; /* Mint Green */
+            --gradient-end-3: #009efd; /* Sky Blue */
+
+            /* UI Colors */
+            --dark-sidebar-bg: #212529; /* Darker, sleek sidebar */
+            --dark-sidebar-text: #e9ecef; /* Light gray text for dark backgrounds */
+            --card-bg: rgba(255, 255, 255, 0.98); /* Almost opaque white for cards */
+            --text-dark: #343a40; /* Dark gray for general text on light cards */
+            --shadow-light: rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            --shadow-medium: rgba(0, 0, 0, 0.25); /* Medium shadow */
+            --transition-speed-fast: 0.2s ease-out;
+            --transition-speed-normal: 0.3s ease-in-out;
+        }
+
+        /* --- Global Body Styles --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, var(--gradient-start-1), var(--gradient-end-1), var(--gradient-start-2), var(--gradient-end-2), var(--gradient-start-3), var(--gradient-end-3));
+            background-size: 600% 600%; /* Larger size for smoother animation */
+            animation: gradientBackground 20s ease infinite; /* Slower, smoother animation */
+            color: var(--dark-sidebar-text); /* Default text color for body, overwritten in main-content */
+            display: flex;
+            min-height: 100vh;
+            overflow: hidden; /* Prevent body scroll, main content will scroll */
+        }
+
+        @keyframes gradientBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Root Container for Flex Layout --- */
+        #root {
+            display: flex;
+            width: 100%;
+        }
+
+        /* --- Sidebar Styles --- */
+        .sidebar {
+            width: 280px;
+            background-color: var(--dark-sidebar-bg);
+            color: var(--dark-sidebar-text);
+            padding-top: 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100%;
+            overflow-y: auto; /* Scrollable sidebar content */
+            transition: width var(--transition-speed-normal), transform var(--transition-speed-normal);
+            z-index: 1050; /* Above bootstrap modals */
+            box-shadow: 5px 0 15px var(--shadow-medium);
+            flex-shrink: 0; /* Prevent shrinking below its width */
+        }
+
+        .sidebar.collapsed {
+            width: 80px;
+        }
+
+        /* Sidebar Title and Admin Text */
+        .sidebar .institute-title {
+            padding: 20px;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .sidebar .institute-title .institute-name-fancy {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 5px;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+            line-height: 1.2;
+        }
+
+        .sidebar .institute-title .admin-text {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar .institute-title .admin-text .bi {
+            margin-right: 8px;
+            font-size: 1.1rem;
+            color: var(--info-color);
+        }
+
+        /* Collapsed Sidebar Title adjustments */
+        .sidebar.collapsed .institute-title {
+            padding: 20px 0;
+            display: flex; /* Keep flex for potential logo/icon */
+            justify-content: center;
+            align-items: center;
+        }
+        .sidebar.collapsed .institute-title .institute-name-fancy,
+        .sidebar.collapsed .institute-title .admin-text {
+            display: none; /* Hide text in collapsed state */
+        }
+
+        /* Navigation Link Items */
+        .nav-link-item {
+            padding: 14px 25px;
+            color: var(--dark-sidebar-text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: background-color var(--transition-speed-fast), transform var(--transition-speed-fast), color var(--transition-speed-fast);
+            border-left: 4px solid transparent;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .sidebar.collapsed .nav-link-item {
+            padding: 14px 20px;
+            justify-content: center;
+        }
+
+        .nav-link-item .bi {
+            font-size: 1.25rem;
+            margin-right: 15px;
+            color: rgba(255, 255, 255, 0.6);
+            transition: color var(--transition-speed-fast);
+        }
+
+        .sidebar.collapsed .nav-link-item .bi {
+            margin-right: 0;
+            font-size: 1.5rem; /* Larger icon in collapsed state */
+        }
+
+        .nav-link-item span {
+            flex-grow: 1;
+            white-space: nowrap; /* Prevent text wrap */
+            opacity: 1;
+            transition: opacity var(--transition-speed-fast);
+        }
+
+        .sidebar.collapsed .nav-link-item span {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+        }
+
+        .nav-link-item:hover, .nav-link-item.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--primary-color);
+            transform: translateX(3px); /* Subtle slide on hover/active */
+            color: #fff; /* Brighter text on hover/active */
+        }
+
+        .nav-link-item.active .bi {
+            color: var(--primary-color);
+        }
+
+        /* Sub-menu Toggle Icon */
+        .nav-link-item .bi-caret-down-fill {
+            margin-right: 0;
+            transition: transform var(--transition-speed-fast);
+        }
+
+        .nav-link-item.active .bi-caret-down-fill {
+            transform: rotate(-90deg); /* Rotate for sub-menu open */
+        }
+
+        /* Sub-menu Styles */
+        .sub-menu {
+            background-color: rgba(0, 0, 0, 0.25);
+            padding-left: 45px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out; /* Smooth slide down */
+        }
+
+        .sub-menu.active {
+            max-height: 500px; /* Adjust as needed for all sub-items content */
+        }
+
+        .sub-menu a {
+            display: block;
+            padding: 10px 0;
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            transition: color var(--transition-speed-fast), transform var(--transition-speed-fast);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .sub-menu a:hover {
+            color: #fff;
+            transform: translateX(3px);
+        }
+
+        /* --- Main Content Area --- */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            margin-left: 280px; /* Matches sidebar width */
+            transition: margin-left var(--transition-speed-normal);
+            overflow-y: auto; /* Main content scrolls */
+            max-height: 100vh; /* Ensure main content respects viewport height */
+            box-sizing: border-box; /* Include padding in element's total width and height */
+        }
+
+        .sidebar.collapsed ~ .main-content {
+            margin-left: 80px; /* Matches collapsed sidebar width */
+        }
+
+        /* --- Dashboard Header --- */
+        .dashboard-header {
+            color: var(--dark-sidebar-text);
+            margin-bottom: 40px;
+            text-align: center;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.3); /* Slightly darker transparent header */
+            border-radius: 12px;
+            backdrop-filter: blur(8px); /* More blur for glassy effect */
+            box-shadow: 0 8px 30px var(--shadow-medium);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column; /* Stack logo and title vertically by default */
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dashboard-header .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+        }
+
+        .dashboard-header h1 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin: 0;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            line-height: 1.2;
+        }
+
+        .dashboard-header h1 .bi {
+            margin-right: 15px;
+        }
+
+        .dashboard-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 10px;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Institute Logo within Header */
+        .header-logo-container {
+            margin-bottom: 20px; /* Space below logo when stacked */
+            animation: fadeIn 1s ease-out;
+        }
+
+        .header-logo-container img {
+            max-width: 100px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .header-logo-container img:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- Dashboard Cards --- */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 0;
+        }
+
+        .dashboard-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow-light);
+            padding: 25px;
+            transition: transform var(--transition-speed-normal), box-shadow var(--transition-speed-normal), background-color var(--transition-speed-normal);
+            color: var(--text-dark);
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out forwards; /* Animate.css fade in effect */
+            opacity: 0; /* Start invisible for animation */
+        }
+
+        /* Stagger animation for cards */
+        .card-container .dashboard-card:nth-child(1) { animation-delay: 0.1s; }
+        .card-container .dashboard-card:nth-child(2) { animation-delay: 0.2s; }
+        .card-container .dashboard-card:nth-child(3) { animation-delay: 0.3s; }
+        .card-container .dashboard-card:nth-child(4) { animation-delay: 0.4s; }
+        .card-container .dashboard-card:nth-child(5) { animation-delay: 0.5s; }
+        .card-container .dashboard-card:nth-child(6) { animation-delay: 0.6s; }
+        .card-container .dashboard-card:nth-child(7) { animation-delay: 0.7s; }
+        .card-container .dashboard-card:nth-child(8) { animation-delay: 0.8s; }
+
+
+        .dashboard-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-color), var(--info-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-speed-normal);
+        }
+
+        .dashboard-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 12px 30px var(--shadow-medium);
+            background-color: #fff;
+        }
+
+        .dashboard-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            transition: color var(--transition-speed-fast);
+        }
+
+        .dashboard-card:hover h3 {
+            color: var(--text-dark);
+        }
+
+        .dashboard-card p {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .dashboard-card-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .dashboard-card .bi {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            transition: color var(--transition-speed-normal), transform var(--transition-speed-normal);
+        }
+
+        .dashboard-card:hover .bi {
+            color: var(--info-color);
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        /* --- Sidebar Toggle Button --- */
+        .toggle-sidebar-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            position: fixed;
+            top: 20px;
+            left: 300px; /* Offset from sidebar width */
+            z-index: 1060;
+            transition: left var(--transition-speed-normal), background var(--transition-speed-fast);
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px var(--shadow-medium);
+            backdrop-filter: blur(5px);
+        }
+
+        .toggle-sidebar-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .sidebar.collapsed ~ .toggle-sidebar-btn {
+            left: 100px; /* Offset from collapsed sidebar width */
+        }
+
+        /* --- Logout Button in Sidebar --- */
+        .nav-link-item.logout-btn {
+            background-color: var(--danger-color);
+            border-radius: 8px;
+            margin: 25px 20px 10px;
+            padding: 15px 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border-left: none; /* No border for logout button */
+        }
+
+        .nav-link-item.logout-btn:hover {
+            background-color: #c82333; /* Darker red on hover */
+            transform: translateY(-3px) scale(1.01);
+        }
+
+        .nav-link-item.logout-btn .bi, .nav-link-item.logout-btn span {
+            color: #fff;
+        }
+
+        /* --- Responsive Adjustments --- */
+
+        /* Larger screens: header logo and title side-by-side */
+        @media (min-width: 993px) {
+            .dashboard-header .header-content {
+                flex-wrap: nowrap; /* Prevent wrapping */
+            }
+            .header-logo-container {
+                margin-right: 30px; /* Space to the right of logo */
+                margin-bottom: 0; /* No bottom margin */
+            }
+            .dashboard-header h1 {
+                margin-left: auto; /* Push title to center if logo is left */
+                margin-right: auto;
+            }
+        }
+
+        /* Medium screens (e.g., tablets in landscape) */
+        @media (max-width: 1200px) {
+            .card-container {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 15px;
+            }
+            .dashboard-card {
+                padding: 20px;
+            }
+            .dashboard-card h3 {
+                font-size: 1.3rem;
+            }
+            .dashboard-card .bi {
+                font-size: 2.5rem;
+            }
+            .dashboard-card p {
+                font-size: 0.85rem;
+            }
+            .header-logo-container img {
+                max-width: 90px;
+            }
+        }
+
+        /* Small screens (e.g., tablets in portrait, large phones) */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 0; /* Hidden by default on small screens */
+                transform: translateX(-100%); /* Slide out of view */
+                box-shadow: none; /* No shadow when hidden */
+            }
+            .sidebar.collapsed { /* 'collapsed' now means 'open' on mobile */
+                width: 280px; /* Full width for mobile sidebar */
+                transform: translateX(0); /* Slide into view */
+                box-shadow: 5px 0 15px var(--shadow-medium); /* Shadow when open */
+            }
+            .main-content {
+                margin-left: 0; /* Main content always takes full width */
+                padding: 20px;
+            }
+            .sidebar.collapsed ~ .main-content {
+                /* No margin-left change needed here, as sidebar is overlay */
+            }
+            .toggle-sidebar-btn {
+                left: 15px; /* Position button fixed on left */
+                color: var(--text-dark); /* Darker color for visibility on lighter background */
+                background: rgba(255, 255, 255, 0.7);
+                box-shadow: 0 2px 10px var(--shadow-medium);
+            }
+            .sidebar.collapsed ~ .toggle-sidebar-btn {
+                left: 295px; /* Adjust button position when sidebar is open */
+                background: rgba(0, 0, 0, 0.3); /* Darker background when sidebar is open */
+                color: #fff;
+            }
+            .dashboard-header {
+                padding: 20px;
+            }
+            .dashboard-header h1 {
+                font-size: 2rem;
+            }
+            .card-container {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 15px;
+            }
+            .header-logo-container img {
+                max-width: 80px;
+            }
+            .sidebar .institute-title {
+                /* Keep original title display for open mobile sidebar */
+            }
+            .sidebar.collapsed .institute-title .institute-name-fancy,
+            .sidebar.collapsed .institute-title .admin-text {
+                display: block; /* Show text when sidebar is 'open' on mobile */
+            }
+            .sidebar.collapsed .nav-link-item span {
+                opacity: 1;
+                width: auto;
+            }
+            .sidebar.collapsed .nav-link-item .bi {
+                font-size: 1.25rem;
+                margin-right: 15px;
+            }
+            .sidebar.collapsed .nav-link-item {
+                justify-content: flex-start;
+            }
+        }
+
+        /* Extra small screens (e.g., phones) */
+        @media (max-width: 768px) {
+            .card-container {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 10px;
+            }
+            .dashboard-card {
+                padding: 15px;
+            }
+            .dashboard-card h3 {
+                font-size: 1.2rem;
+                margin-bottom: 10px;
+            }
+            .dashboard-card .bi {
+                font-size: 2.2rem;
+                margin-bottom: 10px;
+            }
+            .dashboard-card p {
+                font-size: 0.8rem;
+            }
+            .header-logo-container img {
+                max-width: 70px;
+            }
+            .dashboard-header h1 {
+                font-size: 1.8rem;
+            }
+            .dashboard-header p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .card-container {
+                grid-template-columns: 1fr; /* Single column layout on very small screens */
+                padding: 0;
+                gap: 15px;
+            }
+            .sidebar.collapsed {
+                width: 100%; /* Full screen overlay for sidebar on tiny screens */
+            }
+            .sidebar.collapsed ~ .toggle-sidebar-btn {
+                left: auto; /* Auto position */
+                right: 15px; /* Position button on the right when sidebar is open */
+            }
+            .toggle-sidebar-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            .main-content {
+                padding: 15px;
+            }
+            .dashboard-card {
+                padding: 20px;
+            }
+            .dashboard-card h3 {
+                font-size: 1.4rem;
+            }
+            .dashboard-card .bi {
+                font-size: 2.5rem;
+            }
+            .dashboard-card p {
+                font-size: 0.9rem;
+            }
+            .header-logo-container {
+                margin-top: 0;
+                margin-bottom: 10px;
+            }
+            .header-logo-container img {
+                max-width: 60px;
+            }
+            .dashboard-header h1 {
+                font-size: 1.5rem;
+            }
+            .dashboard-header p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="root">
+        <div class="sidebar" id="sidebar">
+            <div class="institute-title">
+                <span class="institute-name-fancy">Pratap Computer Institute</span>
+                <span class="admin-text"><i class="bi bi-person-circle"></i>Admin Dashboard</span>
+            </div>
+            <a href="dashboard.php" class="nav-link-item active" id="dashboard-link">
+                <i class="bi bi-speedometer2"></i> <span>Dashboard</span>
+            </a>
+
+            <div class="nav-link-item has-submenu" data-submenu="student">
+                <i class="bi bi-person-badge"></i> <span>Student Management</span>
+                <i class="bi bi-caret-down-fill ms-auto submenu-arrow"></i>
+            </div>
+            <div class="sub-menu" id="student-submenu">
+                <a href="student/add_student.php">Add Student</a>
+                <a href="student/view_students.php">View Students</a>
+                <a href="student/manage_fee.php">Manage Fee</a>
+                <a href="student/promote_students.php">Promote Students</a>
+                <a href="student/upload_documents.php">Upload Documents</a>
+                <a href="student/export_students.php">Export Students</a>
+                <a href="student/id_card_generator.php">ID Card Generator</a>
+                <a href="student/student_profile.php?id=1">Student Profile</a>
+                <a href="student/login_management.php">Login Management</a>
+                <a href="student/notifications.php">Notifications</a>
+                <a href="student/student_transfer_certificate.php">Transfer Certificate</a>
+                <a href="student/delete_student.php">Delete Student</a>
+                <a href="admin/login/student/generate_admit_card.php">Student Admit Card</a>
+            </div>
+
+            <div class="nav-link-item has-submenu" data-submenu="institute">
+                <i class="bi bi-building"></i> <span>Institute Management</span>
+                <i class="bi bi-caret-down-fill ms-auto submenu-arrow"></i>
+            </div>
+            <div class="sub-menu" id="institute-submenu">
+                <a href="teacher/add_teacher.php">Add Teacher</a>
+                <a href="teacher/view_teachers.php">View Teachers</a>
+                <a href="teacher/edit_teacher.php">Edit Teacher</a>
+                <a href="teacher/remove_teacher.php">Remove Teacher</a>
+                <a href="teacher/teacher_id_card.php">Teacher ID Card</a>
+                <a href="institute/add_course.php">Add Course</a>
+                <a href="institute/view_courses.php">View Courses</a>
+                <a href="institute/manage_batches.php">Manage Batches</a>
+                <a href="institute/manage_subjects.php">Manage Subjects</a>
+                <a href="institute/upload_study_material.php">Upload Study Material</a>
+                <a href="institute/generate_reports.php">Generate Reports</a>
+                <a href="institute/settings.php">Institute Settings</a>
+            </div>
+
+            <a href="logout.php" class="nav-link-item logout-btn">
+                <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+            </a>
+        </div>
+
+        <button class="toggle-sidebar-btn" id="toggle-sidebar-btn">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="main-content" id="main-content">
+            <div class="dashboard-header animate__animated animate__fadeInDown">
+                <div class="header-logo-container">
+                    <img src="https://via.placeholder.com/100x100?text=Logo" alt="Pratap Computer Institute Logo" id="institute-logo">
+                </div>
+                <div class="header-content">
+                    <h1><i class="bi bi-speedometer2 me-2"></i> Admin Dashboard</h1>
+                </div>
+                <p class="lead">Welcome, Admin! Here's a quick overview of your institute.</p>
+            </div>
+            
+            <div class="card-container">
+                <div class="dashboard-card">
+                    <a href="student/view_students.php" class="dashboard-card-link">
+                        <i class="bi bi-person-fill-check"></i>
+                        <h3>Total Students</h3>
+                        <p class="h2 mb-0"><?php echo $totalStudents; ?></p>
+                        <p>View all enrolled students.</p>
+                    </a>
+                </div>
+                <div class="dashboard-card">
+                    <a href="teacher/view_teachers.php" class="dashboard-card-link">
+                        <i class="bi bi-person-video2"></i>
+                        <h3>Total Teachers</h3>
+                        <p class="h2 mb-0"><?php echo $totalTeachers; ?></p>
+                        <p>Manage faculty members.</p>
+                    </a>
+                </div>
+                <div class="dashboard-card">
+                    <a href="institute/view_courses.php" class="dashboard-card-link">
+                        <i class="bi bi-book"></i>
+                        <h3>Total Courses</h3>
+                        <p class="h2 mb-0"><?php echo $totalCourses; ?></p>
+                        <p>Explore available courses.</p>
+                    </a>
+                </div>
+                <div class="dashboard-card">
+                    <a href="student/manage_fee.php" class="dashboard-card-link">
+                        <i class="bi bi-cash-stack"></i>
+                        <h3>Recent Fee Collections</h3>
+                        <p class="h2 mb-0">₹ <?php echo number_format($recentFees, 2); ?></p>
+                        <p>Last 30 days revenue.</p>
+                    </a>
+                </div>
+                <div class="dashboard-card">
+                    <a href="student/add_student.php" class="dashboard-card-link">
+                        <i class="bi bi-person-plus-fill"></i>
+                        <h3>Add New Student</h3>
+                        <p>Quickly register new admissions.</p>
+                    </a>
+                </div>
+                <div class="dashboard-card">
+                    <a href="teacher/add_teacher.php" class="dashboard-card-link">
+                        <i class="bi bi-person-workspace"></i>
+                        <h3>Add New Teacher</h3>
+                        <p>Onboard new instructors.</p>
+                    </a>
+                </div>
+                <div class="dashboard-card">
+                    <a href="institute/manage_batches.php" class="dashboard-card-link">
+                        <i class="bi bi-calendar-event-fill"></i>
+                        <h3>Manage Batches</h3>
+                        <p>Organize classes and schedules.</p>
+                    </a>
+                </div>
+                <div class="dashboard-card">
+                    <a href="institute/generate_reports.php" class="dashboard-card-link">
+                        <i class="bi bi-bar-chart-line-fill"></i>
+                        <h3>Generate Reports</h3>
+                        <p>Access analytical data & insights.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.getElementById('toggle-sidebar-btn');
+            const mainContent = document.getElementById('main-content');
+            const subMenuToggles = document.querySelectorAll('.nav-link-item.has-submenu');
+            const instituteLogo = document.getElementById('institute-logo');
+
+            // Function to handle sidebar collapse/expand
+            function toggleSidebar() {
+                sidebar.classList.toggle('collapsed');
+                // Adjust button icon based on sidebar state
+                if (sidebar.classList.contains('collapsed')) {
+                    toggleBtn.querySelector('i').classList.replace('bi-x-lg', 'bi-list');
+                    // Collapse all submenus when sidebar collapses to prevent overflow issues
+                    document.querySelectorAll('.sub-menu.active').forEach(submenu => {
+                        submenu.classList.remove('active');
+                        const parentNavLink = submenu.previousElementSibling;
+                        if (parentNavLink) {
+                            parentNavLink.classList.remove('active');
+                        }
+                    });
+                } else {
+                    toggleBtn.querySelector('i').classList.replace('bi-list', 'bi-x-lg');
+                }
+            }
+
+            // Initial check for screen size on load
+            if (window.innerWidth <= 992) {
+                sidebar.classList.add('collapsed');
+                toggleBtn.querySelector('i').classList.replace('bi-x-lg', 'bi-list');
+            }
+
+            // Add event listener to the toggle button
+            toggleBtn.addEventListener('click', toggleSidebar);
+
+            // Add event listener for sub-menu toggles
+            subMenuToggles.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Prevent submenu toggle if sidebar is collapsed on desktop
+                    if (sidebar.classList.contains('collapsed') && window.innerWidth > 992) {
+                        return;
+                    }
+
+                    const submenuId = this.dataset.submenu + '-submenu';
+                    const submenu = document.getElementById(submenuId);
+
+                    // Close other active submenus
+                    document.querySelectorAll('.sub-menu.active').forEach(openSubmenu => {
+                        if (openSubmenu !== submenu) {
+                            openSubmenu.classList.remove('active');
+                            openSubmenu.previousElementSibling.classList.remove('active');
+                        }
+                    });
+
+                    // Toggle current submenu and active class on parent
+                    submenu.classList.toggle('active');
+                    this.classList.toggle('active');
+                });
+            });
+
+            // Highlight active main menu item based on current URL
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.sidebar .nav-link-item, .sidebar .sub-menu a');
+            navLinks.forEach(link => {
+                if (link.href && currentPath.includes(link.getAttribute('href').split('?')[0])) {
+                    // Remove active from dashboard link if a sub-page is active
+                    const dashboardLink = document.getElementById('dashboard-link');
+                    if (dashboardLink && link.getAttribute('href') !== 'dashboard.php') {
+                        dashboardLink.classList.remove('active');
+                    }
+
+                    link.classList.add('active'); // Highlight the specific active link
+
+                    // If it's a sub-menu item, also activate its parent
+                    if (link.closest('.sub-menu')) {
+                        const parentSubMenu = link.closest('.sub-menu');
+                        parentSubMenu.classList.add('active'); // Expand the submenu
+                        const parentNavLink = parentSubMenu.previousElementSibling;
+                        if (parentNavLink && parentNavLink.classList.contains('has-submenu')) {
+                            parentNavLink.classList.add('active'); // Highlight the parent main link
+                        }
+                    }
+                } else {
+                    // If it's a main link and not 'dashboard.php', and its path isn't in the current URL, remove active
+                    if (link.id !== 'dashboard-link') {
+                        link.classList.remove('active');
+                    }
+                }
+            });
+
+            // Add hover effect to the logo
+            instituteLogo.addEventListener('mouseenter', function() {
+                this.classList.add('hovered');
+            });
+            instituteLogo.addEventListener('mouseleave', function() {
+                this.classList.remove('hovered');
+            });
+        });
+    </script>
+</body>
+</html>

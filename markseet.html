@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSD Group of Computer Education - Marksheet</title>
+    
+    <!-- Custom fonts for a professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom CSS Variables for easy theme changes */
+        :root {
+            --primary-color: #004d40;
+            --secondary-color: #a5d6a7;
+            --accent-color: #ffb300;
+            --text-dark: #37474f;
+            --text-light: #eceff1;
+            --border-color: #cfd8dc;
+            --background-body: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-body);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Marksheet container with A4 size for print */
+        .marksheet-container {
+            width: 210mm;
+            height: 100%; /* Changed to 100% for better browser view */
+            max-width: 210mm;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Unique border design with a subtle gradient */
+        .marksheet-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 10px solid transparent;
+            border-image: linear-gradient(to bottom right, var(--primary-color), var(--secondary-color)) 1;
+            pointer-events: none;
+        }
+
+        /* Watermark */
+        .marksheet-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 8rem;
+            font-weight: 700;
+            color: rgba(0, 77, 64, 0.05); /* Faint primary color */
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+            z-index: 0;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .header h5 {
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            margin: 0.25rem 0;
+        }
+
+        /* Main Title Section */
+        .title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 0.5rem 1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Student Details Section */
+        .student-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            background-color: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .student-details strong {
+            color: var(--primary-color);
+        }
+        
+        /* Marks Table Section */
+        .marks-table-container {
+            flex-grow: 1;
+            position: relative;
+            z-index: 1;
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .marks-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        
+        .marks-table thead {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .marks-table th, .marks-table td {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .marks-table tbody tr:nth-child(even) {
+            background-color: #f7f7f7;
+        }
+
+        .marks-table tfoot {
+            background-color: var(--secondary-color);
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .marks-table tfoot td {
+            border-top: 2px solid var(--primary-color);
+        }
+
+        /* Grade and Result Info */
+        .result-info {
+            font-size: 0.85rem;
+            background-color: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-info strong {
+            color: var(--primary-color);
+        }
+
+        /* Footer Section */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: auto; /* Push footer to the bottom */
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-item {
+            text-align: center;
+            width: 30%;
+        }
+
+        .footer-item img {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--border-color);
+            padding: 5px;
+            border-radius: 5px;
+        }
+        
+        .footer-item p {
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+            color: var(--text-dark);
+            border-top: 1px solid var(--text-dark);
+            padding-top: 0.25rem;
+        }
+
+        .print-btn {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .print-btn button {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .print-btn button:hover {
+            background-color: #00382c;
+            transform: translateY(-2px);
+        }
+
+        /* Print-specific styles */
+        @media print {
+            body {
+                background-color: white;
+                -webkit-print-color-adjust: exact;
+                margin: 0;
+                padding: 0;
+            }
+            .marksheet-container {
+                box-shadow: none;
+                border: none;
+                margin: 0;
+                height: 297mm; /* Set exact A4 height for printing */
+                padding: 10mm; /* Reduced padding for more space */
+                display: block !important; /* Override flex to allow content to flow */
+            }
+            .marksheet-container::before {
+                border-image: none;
+                border: 2px solid var(--primary-color);
+            }
+            .marksheet-watermark {
+                font-size: 8rem;
+            }
+            .marks-table-container {
+                flex-grow: unset !important; /* Prevent the table from pushing other content down */
+                margin-bottom: 1rem;
+            }
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Main container for the marksheet -->
+<div class="marksheet-container">
+    <!-- Watermark -->
+    <div class="marksheet-watermark">MSD GROUP OF EDUCATION</div>
+    
+    <!-- Header Section -->
+    <div class="header">
+        <img src="https://placehold.co/100x100/1e40af/ffffff?text=Logo" alt="Institute Logo" class="logo">
+        <div class="header-content">
+            <h1>MSD GROUP OF COMPUTER EDUCATION</h1>
+            <h5>A Unit of MSD Foundation</h5>
+            <h5>Registered Under Act 1882 NCT, Govt. of India, An ISO Certified Organization</h5>
+            <h5>Membership: Ministry of HRD & MSME</h5>
+        </div>
+        <img src="https://placehold.co/100x100/1e40af/ffffff?text=Skill" alt="Skill India Logo" class="logo">
+    </div>
+
+    <!-- Title Section -->
+    <div class="title">STATEMENT OF MARKS</div>
+
+    <!-- Student Details Section -->
+    <div class="student-details">
+        <div>
+            <p><strong>Name of Student:</strong> <span id="student-name">Deepti Kumari</span></p>
+            <p><strong>Father's Name:</strong> <span id="father-name">Om Prabal</span></p>
+            <p><strong>Course Name:</strong> <span id="course-name">Diploma in Computer Application (DCA)</span></p>
+        </div>
+        <div>
+            <p><strong>Roll No:</strong> <span id="roll-no">111520007</span></p>
+            <p><strong>Session:</strong> <span id="session">2022-23</span></p>
+            <p><strong>Institute Name:</strong> <span id="institute-name">MSD Group of Computer Education (New Delhi)</span></p>
+        </div>
+    </div>
+
+    <!-- Marks Table Section -->
+    <div class="marks-table-container">
+        <table class="marks-table">
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Max. Marks</th>
+                    <th>Obt. Marks</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody id="marks-table-body">
+                <!-- Marks data will be dynamically populated by JavaScript -->
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2">Grand Total:</td>
+                    <td id="grand-total"></td>
+                    <td id="overall-grade"></td>
+                </tr>
+                <tr>
+                    <td colspan="4">Marks in Words: <span id="marks-in-words"></span></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <!-- Grade and Result Info -->
+    <div class="result-info">
+        <p><strong>Grades:</strong> (S)90%+, (A)80-89%, (B)70-79%, (C)60-69%, (D)50-59%</p>
+        <p><strong>Result:</strong> <span id="final-result">Pass</span></p>
+    </div>
+
+    <!-- Footer: Signatures and QR Code -->
+    <div class="footer">
+        <div class="footer-item">
+            <p>Student's Signature</p>
+        </div>
+        <div class="footer-item">
+            <!-- QR Code for verification -->
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://yourwebsite.com/verify/111520007" alt="QR Code">
+            <p style="border: none;">Scan to Verify</p>
+        </div>
+        <div class="footer-item">
+            <p>Director's Signature</p>
+        </div>
+    </div>
+</div>
+
+<!-- Print Button for browser view -->
+<div class="print-btn">
+    <button onclick="window.print()">Print Marksheet</button>
+</div>
+
+<script>
+    // JavaScript to dynamically populate the marksheet data and calculate results
+    document.addEventListener('DOMContentLoaded', () => {
+        const marksData = [
+            { subject: "Computer Fundamental", maxMarks: 100, obtMarks: 94 },
+            { subject: "Operating System", maxMarks: 100, obtMarks: 90 },
+            { subject: "MS Office", maxMarks: 100, obtMarks: 88 },
+            { subject: "Internet & Mail", maxMarks: 100, obtMarks: 86 },
+            { subject: "Coral Draw", maxMarks: 100, obtMarks: 82 },
+            { subject: "Photoshop", maxMarks: 100, obtMarks: 84 },
+            { subject: "Pagemaker", maxMarks: 100, obtMarks: 82 },
+            { subject: "Windows & PC Packages", maxMarks: 100, obtMarks: 80 },
+            { subject: "Programming in C", maxMarks: 100, obtMarks: 82 },
+            { subject: "Lab", maxMarks: 100, obtMarks: 94 }
+        ];
+
+        const marksTableBody = document.getElementById('marks-table-body');
+        let totalObtMarks = 0;
+        let totalMaxMarks = 0;
+
+        // Function to determine the grade based on marks
+        function getGrade(marks, max) {
+            const percentage = (marks / max) * 100;
+            if (percentage >= 90) return 'S';
+            if (percentage >= 80) return 'A';
+            if (percentage >= 70) return 'B';
+            if (percentage >= 60) return 'C';
+            if (percentage >= 50) return 'D';
+            return 'Fail';
+        }
+
+        // Function to convert a number to words
+        function numberToWords(num) {
+            const a = ['', 'one ', 'two ', 'three ', 'four ', 'five ', 'six ', 'seven ', 'eight ', 'nine ', 'ten ', 'eleven ', 'twelve ', 'thirteen ', 'fourteen ', 'fifteen ', 'sixteen ', 'seventeen ', 'eighteen ', 'nineteen '];
+            const b = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+            const n = ('000000000' + num).substr(-9).match(/^(\d{2})(\d{2})(\d{2})(\d{1})(\d{2})$/);
+            if (!n) return '';
+            let str = '';
+            str += (n[1] != 0) ? (a[Number(n[1])] || b[n[1][0]] + ' ' + a[n[1][1]]) + 'crore ' : '';
+            str += (n[2] != 0) ? (a[Number(n[2])] || b[n[2][0]] + ' ' + a[n[2][1]]) + 'lakh ' : '';
+            str += (n[3] != 0) ? (a[Number(n[3])] || b[n[3][0]] + ' ' + a[n[3][1]]) + 'thousand ' : '';
+            str += (n[4] != 0) ? (a[Number(n[4])] || b[n[4][0]] + ' ' + a[n[4][1]]) + 'hundred ' : '';
+            str += (n[5] != 0) ? ((str != '') ? 'and ' : '') + (a[Number(n[5])] || b[n[5][0]] + ' ' + a[n[5][1]]) : '';
+            return str.replace(/\s+/g, ' ').trim() + ' Only';
+        }
+
+        // Loop through marks data to create table rows and calculate totals
+        marksData.forEach(item => {
+            const row = document.createElement('tr');
+            const grade = getGrade(item.obtMarks, item.maxMarks);
+            row.innerHTML = `
+                <td>${item.subject}</td>
+                <td>${item.maxMarks}</td>
+                <td>${item.obtMarks}</td>
+                <td>${grade}</td>
+            `;
+            marksTableBody.appendChild(row);
+            totalObtMarks += item.obtMarks;
+            totalMaxMarks += item.maxMarks;
+        });
+
+        // Update the footer with total marks and grade
+        const grandTotalElement = document.getElementById('grand-total');
+        const overallGradeElement = document.getElementById('overall-grade');
+        const marksInWordsElement = document.getElementById('marks-in-words');
+
+        grandTotalElement.textContent = totalObtMarks;
+        overallGradeElement.textContent = getGrade(totalObtMarks, totalMaxMarks);
+        marksInWordsElement.textContent = numberToWords(totalObtMarks);
+    });
+</script>
+
+</body>
+</html>

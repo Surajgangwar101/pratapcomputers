@@ -1,0 +1,81 @@
+<?php
+// pratap_dashboard/student_management/index.php
+session_start();
+if (!isset($_SESSION['admin_id'])) {
+  header('Location: ../login.php');
+  exit();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management - Pratap Institute</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f8;
+      color: #333;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #002244;
+    }
+    .student-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .student-options a {
+      display: block;
+      background: #007bff;
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .student-options a:hover {
+      background: #0056b3;
+      transform: translateY(-3px);
+    }
+    .student-options a i {
+      font-size: 22px;
+      margin-bottom: 8px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1><i class="fas fa-user-graduate"></i> Student Management</h1>
+    <div class="student-options">
+      <a href="add_student.php"><i class="fas fa-user-plus"></i> Add New Student</a>
+      <a href="view_students.php"><i class="fas fa-users"></i> View All Students</a>
+      <a href="import_students.php"><i class="fas fa-file-import"></i> Import Students</a>
+      <a href="export_students.php"><i class="fas fa-file-export"></i> Export Students</a>
+      <a href="fee_status.php"><i class="fas fa-rupee-sign"></i> Fee Status</a>
+      <a href="assign_class.php"><i class="fas fa-chalkboard-teacher"></i> Assign Class</a>
+      <a href="student_login.php"><i class="fas fa-user-lock"></i> Student Login IDs</a>
+      <a href="promotion.php"><i class="fas fa-arrow-up"></i> Promote Students</a>
+      <a href="notifications.php"><i class="fas fa-bell"></i> Notifications</a>
+    </div>
+  </div>
+</body>
+</html>

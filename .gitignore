@@ -1,0 +1,16 @@
+# Ignore node_modules (if used in future)
+node_modules/
+
+# Ignore temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Ignore system files
+ehthumbs.db
+Desktop.ini
+
+# Ignore environment settings (if used)
+.env

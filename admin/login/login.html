@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin - Pratap Computers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Raleway:wght@400;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      overflow: hidden;
+    }
+
+    #intro {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeInScaleIntro 1.2s ease forwards;
+    }
+
+    #intro h1 {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 800;
+      font-size: 5rem;
+      letter-spacing: 0.15em;
+      background: linear-gradient(90deg, #ff7e5f, #feb47b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientMove 8s ease infinite;
+    }
+
+    #intro p {
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      color: #ffd7b5;
+      text-shadow: 0 0 10px rgba(255, 126, 95, 0.7);
+    }
+
+    @keyframes fadeInScaleIntro {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #login-container {
+      display: none;
+      height: 100vh;
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 2rem;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      padding: 3rem 2.5rem;
+      max-width: 400px;
+      width: 100%;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .login-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .login-box h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 8px rgba(255,255,255,0.4);
+    }
+
+    .login-box .icon-top {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .icon-top i {
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 0 10px #ff9678;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 15px 14px 40px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input::placeholder {
+      color: transparent;
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 40px;
+      top: 14px;
+      color: #a0a0a0;
+      font-weight: 600;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      top: -10px;
+      left: 35px;
+      font-size: 0.8rem;
+      color: #ff75a0;
+      background: rgba(255,255,255,0.15);
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      color: #a0a0a0;
+      font-size: 1.2rem;
+    }
+
+    .input-group input:focus + label + i {
+      color: #ff75a0;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px 0;
+      border-radius: 1rem;
+      background: linear-gradient(45deg, #ff75a0, #ffb347);
+      border: none;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #fff;
+      cursor: pointer;
+      text-shadow: 0 0 6px #ff9678;
+      box-shadow: 0 6px 18px #ff9678aa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.85rem;
+      transition: all 0.4s ease;
+    }
+
+    .login-btn i {
+      font-size: 1.4rem;
+      transition: transform 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background: linear-gradient(45deg, #ffb347, #ff75a0);
+      box-shadow: 0 8px 25px #ffb347cc;
+      transform: translateY(-3px);
+    }
+
+    .login-btn:hover i {
+      transform: rotate(-10deg);
+    }
+
+    .error {
+      color: #ff6b6b;
+      font-size: 0.9rem;
+      margin-top: -12px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    input:-webkit-autofill {
+      background: rgba(255,255,255,0.25) !important;
+      -webkit-text-fill-color: #fff !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    @media (max-width: 480px) {
+      .login-box {
+        padding: 2rem;
+        max-width: 320px;
+      }
+
+      #login-container {
+        align-items: flex-start;
+        padding-top: 3rem;
+      }
+
+      #intro h1 { font-size: 3.5rem; }
+      #intro p { font-size: 1.5rem; }
+      .login-box h2 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Intro -->
+<section id="intro">
+  <h1>ADMIN</h1>
+  <p>PRATAP COMPUTERS</p>
+</section>
+
+<!-- Login Form -->
+<section id="login-container">
+  <div class="login-box" id="loginBox">
+    <div class="icon-top">
+      <i class="fas fa-user-shield"></i>
+    </div>
+    <h2>Admin Login</h2>
+    <form id="loginForm" action="login.php" method="POST" novalidate autocomplete="off">
+      <div class="input-group">
+        <input type="text" id="username" name="username" placeholder="Username" required />
+        <label for="username">Username</label>
+        <i class="fas fa-user"></i>
+        <div class="error" id="userError">Username must be at least 3 characters</div>
+      </div>
+      <div class="input-group">
+        <input type="password" id="password" name="password" placeholder="Password" required />
+        <label for="password">Password</label>
+        <i class="fas fa-lock"></i>
+        <div class="error" id="passError">Password must be at least 6 characters</div>
+      </div>
+      <button type="submit" class="login-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Intro transition
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      const intro = document.getElementById('intro');
+      const loginContainer = document.getElementById('login-container');
+      const loginBox = document.getElementById('loginBox');
+
+      intro.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      intro.style.opacity = '0';
+      intro.style.transform = 'scale(0.8)';
+
+      setTimeout(() => {
+        intro.style.display = 'none';
+        loginContainer.style.display = 'flex';
+        requestAnimationFrame(() => {
+          loginBox.classList.add('show');
+        });
+      }, 700);
+    }, 3000);
+  });
+
+  // Form validation
+  const form = document.getElementById('loginForm');
+  const username = document.getElementById('username');
+  const password = document.getElementById('password');
+  const userError = document.getElementById('userError');
+  const passError = document.getElementById('passError');
+
+  form.addEventListener('submit', function(e) {
+    let valid = true;
+
+    if (username.value.trim().length < 3) {
+      userError.style.display = 'block';
+      valid = false;
+    } else {
+      userError.style.display = 'none';
+    }
+
+    if (password.value.trim().length < 6) {
+      passError.style.display = 'block';
+      valid = false;
+    } else {
+      passError.style.display = 'none';
+    }
+
+    if (!valid) {
+      e.preventDefault();
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pratap Computer Institute</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="styles.css" />
+
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="assets/images/Logo2.JPG" alt="Pratap Computer Institute Logo" class="logo-img" />
+                <span class="logo-text">Pratap Computer Institute</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#courses">Courses</a>
+                <a href="admin/admission_form/admission_form.html">Admission</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#institute-services">Services</a> <a href="#contact">Contact</a>
+                <a href="admin/login/login.html">Admin</a>
+                <a href="admin/student_login/index.html">Student Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="home-section">
+        <div class="marquee-container top-marquee">
+            <marquee behavior="scroll" direction="left" scrollamount="6">
+                <span class="marquee-text">🌟 Admissions Open for New Batches! Enroll Today for a Bright Future! 🌟</span>
+                <span class="marquee-separator">|</span>
+                <span class="marquee-text">💻 Advance Your Skills: Learn Web Development, Data Science, and More! 💻</span>
+            </marquee>
+        </div>
+        <div class="marquee-container bottom-marquee">
+            <marquee behavior="scroll" direction="right" scrollamount="6">
+                <span class="marquee-text">✨ Limited Seats Available! Secure Your Spot Now! ✨</span>
+                <span class="marquee-separator">|</span>
+                <span class="marquee-text">🏆 Certified Courses, Expert Trainers, 100% Placement Assistance! 🏆</span>
+            </marquee>
+        </div>
+
+        <div class="hero">
+            <div class="hero-info">
+                <img src="assets/images/Logo2.JPG" alt="Institute Logo" class="hero-logo" />
+                <h1 class="hero-title">Pratap Computer Institute</h1>
+                <p class="hero-address">Near Honda Agency Bisalpur Road Bhuta Bareilly (UP) Pin 243126</p>
+                <p class="hero-recognized">Recognized by E-Max IT & Vocational Training Brand</p>
+                <a href="admin/admission_form/admission_form.html" class="btn-apply">Apply Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Pratap Computer Institute</h2>
+            <p class="about-intro">
+                Pratap Computer Institute is a premier institution dedicated to delivering high-quality computer education and digital literacy training. With a mission to empower the youth with technological skills, we provide a variety of certified courses tailored to meet today's industry demands.
+            </p>
+
+            <div class="institute-values">
+                <div class="value-box">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Experienced Faculty</h3>
+                    <p>Learn from certified professionals with hands-on experience.</p>
+                </div>
+                <div class="value-box">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Modern Infrastructure</h3>
+                    <p>Smart classrooms, high-speed internet, and up-to-date labs.</p>
+                </div>
+                <div class="value-box">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Government Certification</h3>
+                    <p>Recognized courses to enhance your career opportunities.</p>
+                </div>
+            </div>
+
+            <div class="founders-section">
+                <div class="founder-card">
+                    <img src="assets/images/pratapsingh.jpg" alt="Late Pratap Singh Gangwar" class="founder-img" />
+                    <h4>Late Pratap Singh Ji</h4>
+                    <p class="role">Founder</p>
+                </div>
+                <div class="founder-card">
+                    <img src="assets/images/deepakgangwar.jpg" alt="Deepak Gangwar" class="founder-img" />
+                    <h4>Deepak Gangwar</h4>
+                    <p class="role">Director<br>📞 9639766661</p>
+                </div>
+                <div class="founder-card">
+                    <img src="assets/images/surajgangwar.JPG" alt="Suraj Gangwar" class="founder-img" />
+                    <h4>Suraj Gangwar</h4>
+                    <p class="role">Manager<br>📞 7830808348</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <h2 class="section-title">Our Courses</h2>
+
+            <div class="courses-grid">
+                <div class="course-card">
+                    <a href="#dca-details" class="course-link">
+                        <img src="assets/images/dca.png" alt="DCA" class="course-img" />
+                        <h3 class="course-name">DCA</h3>
+                    </a>
+                    <p><strong>Duration:</strong> 6 Months</p>
+                    <p><strong>Fees:</strong> ₹3500</p>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+
+                <div class="course-card">
+                    <a href="#adca-details" class="course-link">
+                        <img src="assets/images/adca.jpg" alt="ADCA" class="course-img" />
+                        <h3 class="course-name">ADCA</h3>
+                    </a>
+                    <p><strong>Duration:</strong> 1 Year</p>
+                    <p><strong>Fees:</strong> ₹6000</p>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+
+                <div class="course-card">
+                    <a href="#tally-details" class="course-link">
+                        <img src="assets/images/tally.jpg" alt="Tally" class="course-img" />
+                        <h3 class="course-name">Tally</h3>
+                    </a>
+                    <p><strong>Duration:</strong> 3 Months</p>
+                    <p><strong>Fees:</strong> ₹2500</p>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+
+                <div class="course-card">
+                    <a href="#ccc-details" class="course-link">
+                        <img src="assets/images/ccc.jpg" alt="CCC" class="course-img" />
+                        <h3 class="course-name">CCC</h3>
+                    </a>
+                    <p><strong>Duration:</strong> 3 Months</p>
+                    <p><strong>Fees:</strong> ₹3500</p>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+
+                <div class="course-card">
+                    <a href="#olevel-details" class="course-link">
+                        <img src="assets/images/olevel.jpeg" alt="O Level" class="course-img" />
+                        <h3 class="course-name">O Level</h3>
+                    </a>
+                    <p><strong>Duration:</strong> 1 Year</p>
+                    <p><strong>Fees:</strong> ₹12000</p>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+
+                <div class="course-card">
+                    <a href="#diploma-details" class="course-link">
+                        <img src="assets/images/DiplomaInInformationTechnology.jpg" alt="Diploma in IT" class="course-img" />
+                        <h3 class="course-name">Diploma in IT</h3>
+                    </a>
+                    <p><strong>Duration:</strong> 2 Years</p>
+                    <p><strong>Fees:</strong> ₹12000</p>
+                    <button class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Gallery</h2>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/images/classroom1.jpg" alt="Classroom 1" />
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/classroom2.png" alt="Classroom 2" />
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/lab4.jpg" alt="Computer Lab" />
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/lab5.jpg" alt="Student Certification" />
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/lab6.jpg" alt="Lab Activity" />
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/lab7.jpg" alt="Modern Classroom" />
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/lab8.jpg" alt="Students Learning" />
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/images/lab9.jpg" alt="Exam Session" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="institute-services" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold text-primary">Our Services Portal ✨</h2>
+                <p class="lead text-muted">Quickly access essential information and verification tools.</p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
+
+                <div class="col">
+                    <a href="admit-card-download.html" class="service-card shadow-sm d-block text-decoration-none">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-circle mb-3 mx-auto">
+                                <i class="fas fa-ticket-alt"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-dark">Admit Card Download</h5>
+                            <p class="card-text text-muted">Download your examination admit card.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col">
+                    <a href="student-verification.html" class="service-card shadow-sm d-block text-decoration-none">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-circle mb-3 mx-auto">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-dark">Student Verification</h5>
+                            <p class="card-text text-muted">Verify student enrollment status.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col">
+                    <a href="certificate-verification.html" class="service-card shadow-sm d-block text-decoration-none">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-circle mb-3 mx-auto">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-dark">Certificate Verification</h5>
+                            <p class="card-text text-muted">Authenticity check for certificates.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col">
+                    <a href="results.html" class="service-card shadow-sm d-block text-decoration-none">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-circle mb-3 mx-auto">
+                                <i class="fas fa-poll"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-dark">Check Results</h5>
+                            <p class="card-text text-muted">View your examination results.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col">
+                    <a href="exam-schedule.html" class="service-card shadow-sm d-block text-decoration-none">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-circle mb-3 mx-auto">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-dark">Exam Schedule</h5>
+                            <p class="card-text text-muted">Check upcoming examination dates.</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col">
+                    <a href="application-status.html" class="service-card shadow-sm d-block text-decoration-none">
+                        <div class="card-body text-center p-4">
+                            <div class="icon-circle mb-3 mx-auto">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <h5 class="card-title fw-bold text-dark">Application Status</h5>
+                            <p class="card-text text-muted">Track your online application.</p>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-premium" id="contact">
+        <div class="contact-bg-overlay">
+            <div class="contact-content-container">
+
+                <div class="contact-info-box">
+                    <h2>Contact Info</h2>
+
+                    <div class="info">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+91 9639766661</span>
+                    </div>
+
+                    <div class="info">
+                        <i class="fas fa-envelope"></i>
+                        <span>pratapinstitute@gmail.com</span>
+                    </div>
+
+                    <div class="info">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/919639766661" target="_blank">Chat on WhatsApp</a>
+                    </div>
+
+                    <div class="info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Near Honda Agency Bisalpur Road Bhuta Bareilly (UP) Pin 243126</span>
+                    </div>
+
+                    <div class="map-embed">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12345.6789!2d79.4000!3d28.3000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDE4JzAwLjAiTCDNjsKwMjQnMDQuNCJF!5e0!3m2!1sen!2sin!4v1678901234567!5m2!1sen!2sin"
+                            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="contact-form-box">
+                    <h2>Send a Message</h2>
+                    <form>
+                        <div class="form-group floating-label">
+                            <input type="text" id="contactName" placeholder=" ">
+                            <label for="contactName">Your Name</label>
+                        </div>
+                        <div class="form-group floating-label">
+                            <input type="email" id="contactEmail" placeholder=" ">
+                            <label for="contactEmail">Your Email</label>
+                        </div>
+                        <div class="form-group floating-label">
+                            <textarea id="contactMessage" rows="4" placeholder=" "></textarea>
+                            <label for="contactMessage">Your Message</label>
+                        </div>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h2>Pratap Computer Institute</h2>
+                <p>Empowering Future Through Digital Education. Learn computer skills from certified professionals in a career-oriented environment.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="#courses"><i class="fas fa-laptop-code"></i> Courses</a></li>
+                    <li><a href="admin/admission_form/admission_form.html"><i class="fas fa-user-plus"></i> Admission</a></li>
+                    <li><a href="#contact"><i class="fas fa-phone"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Umedpur Bhuta, Faridpur, Bareilly</p>
+                <p><i class="fas fa-envelope"></i> info@pratapcomputers.in</p>
+                <p><i class="fas fa-phone-alt"></i> +91 7830808348</p>
+
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Pratap Computer Institute. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script src="index.js"></script>
+</body>
+</html>

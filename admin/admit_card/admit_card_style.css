@@ -1,0 +1,269 @@
+/* admit_card_style.css */
+
+/* --- सामान्य सेटिंग्स --- */
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    -webkit-print-color-adjust: exact; /* Print all colors, not just grayscale */
+}
+
+/* --- एडमिट कार्ड कंटेनर (A4 पेज पर सेंटर करने के लिए) --- */
+/* .admit-card-page के लिए मुख्य प्रिंटिंग CSS admit_card_display.html के <style> टैग में है
+   ताकि वह सीधे HTML के साथ लोड हो और प्रिंटिंग पर प्राथमिकता पाए।
+   यह सुनिश्चित करता है कि ब्राउज़र उस CSS को सीधे A4 आकार के लिए लागू करे। */
+
+
+/* --- एडमिट कार्ड सामग्री (बॉर्डर के अंदर का भाग) --- */
+.admit-card-content {
+    width: 100%; /* .admit-card-page के पैडिंग के अंदर फिट हो */
+    max-width: 180mm; /* A4 width - (2 * 20mm padding) - (2 * 10mm outer border offset) */
+    box-sizing: border-box;
+    padding: 0; /* .admit-card-page पर पैडिंग है */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* --- हेडर सेक्शन --- */
+.header-section {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* सेंटर अलाइनमेंट */
+    width: 100%; /* पूरी चौड़ाई लें */
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    text-align: center;
+    flex-wrap: wrap; /* छोटी स्क्रीन पर रैप करने के लिए */
+}
+
+.logo {
+    margin-right: 20px;
+    margin-bottom: 10px; /* मोबाइल पर मार्जिन */
+}
+
+.logo img {
+    max-width: 80px; /* लोगो का साइज़ एडजस्ट करें */
+    height: auto;
+    border: 1px solid #eee;
+    padding: 3px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.institute-info {
+    flex-grow: 1;
+    text-align: center; /* संस्थान की जानकारी को सेंटर करें */
+}
+
+.institute-info h1 {
+    font-size: 24px;
+    color: #0056b3; /* गहरा नीला */
+    margin: 0 0 5px 0;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.institute-info p {
+    font-size: 11px;
+    margin: 0;
+    color: #555;
+}
+
+/* --- शीर्षक सेक्शन --- */
+.title-area {
+    text-align: center;
+    margin: 15px 0;
+    width: 100%;
+}
+
+.title-area h2 {
+    font-size: 28px;
+    color: #d9534f; /* लाल रंग */
+    margin: 0;
+    padding: 5px 15px;
+    display: inline-block;
+    border-bottom: 2px solid #d9534f; /* शीर्षक के नीचे बॉर्डर */
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.title-area h3 {
+    font-size: 18px;
+    color: #333;
+    margin-top: 10px;
+    font-weight: normal;
+}
+
+/* --- छात्र और परीक्षा विवरण --- */
+.student-exam-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 15px;
+    padding-bottom: 15px;
+    width: 100%;
+    flex-wrap: wrap; /* छोटी स्क्रीन पर रैप करने के लिए */
+}
+
+.student-info-section {
+    flex: 3; /* अधिक जगह ले */
+    padding-right: 20px; /* फोटो से थोड़ी दूरी */
+    box-sizing: border-box;
+}
+
+.detail-row {
+    display: flex;
+    margin-bottom: 7px; /* लाइनों के बीच अधिक स्थान */
+    font-size: 14px;
+}
+
+.detail-row .label {
+    width: 120px; /* लेबल के लिए फिक्स चौड़ाई */
+    font-weight: bold;
+    color: #444;
+    flex-shrink: 0; /* लेबल को सिकुड़ने से रोकें */
+}
+
+.detail-row .value {
+    flex-grow: 1;
+    font-weight: normal;
+    color: #000;
+}
+
+.student-photo {
+    flex: 1; /* कम जगह ले */
+    text-align: center;
+    border: 1px solid #ccc;
+    padding: 5px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    min-width: 120px; /* फोटो बॉक्स के लिए न्यूनतम चौड़ाई */
+}
+
+.student-photo img {
+    width: 100px; /* फोटो का निश्चित साइज़ */
+    height: 120px; /* फोटो का निश्चित साइज़ */
+    object-fit: cover; /* इमेज को बॉक्स में फिट करें */
+    border: 1px solid #ddd;
+    margin-bottom: 5px;
+    display: block; /* सेंटर करने के लिए */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.student-photo p {
+    font-size: 10px;
+    margin: 0;
+    color: #666;
+}
+
+.exam-info-section {
+    margin-top: 15px;
+    padding-bottom: 15px;
+    width: 100%;
+}
+
+/* --- निर्देश सेक्शन --- */
+.instructions-section {
+    margin-top: 20px;
+    padding-bottom: 20px;
+    width: 100%;
+    page-break-inside: avoid; /* निर्देशों को पेज ब्रेक से बचाएं */
+}
+
+.instructions-section h3 {
+    font-size: 16px;
+    color: #0056b3;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.instructions-section ul {
+    list-style: decimal; /* 1, 2, 3... स्टाइल */
+    padding-left: 25px;
+    margin: 0;
+}
+
+.instructions-section li {
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #333;
+}
+
+/* --- सिग्नेचर सेक्शन --- */
+.signatures-section {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px dashed #ccc; /* हल्की डैश वाली लाइन */
+    width: 100%;
+    page-break-inside: avoid; /* सिग्नेचर को पेज ब्रेक से बचाएं */
+}
+
+.signature-box {
+    text-align: center;
+    width: 45%;
+    font-size: 12px;
+}
+
+.signature-box p {
+    margin: 0;
+    font-size: 12px;
+    color: #555;
+}
+
+/* --- नोट --- */
+.note {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 11px;
+    color: #888;
+    font-style: italic;
+    width: 100%;
+}
+
+/* --- डिवाइडर लाइन --- */
+.divider {
+    border: none;
+    border-top: 1px dashed #ccc; /* हल्की डैश वाली लाइन */
+    margin: 15px 0;
+    width: 100%;
+}
+
+/* छोटी स्क्रीन के लिए मीडिया क्वेरी */
+@media (max-width: 768px) {
+    .header-section {
+        flex-direction: column;
+    }
+    .logo {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    .student-exam-details {
+        flex-direction: column;
+        align-items: center;
+    }
+    .student-info-section {
+        width: 100%;
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+    .student-photo {
+        width: 150px; /* मोबाइल पर फोटो का साइज़ बढ़ाएं */
+        height: 180px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .signatures-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    .signature-box {
+        width: 80%;
+        margin-bottom: 20px;
+    }
+}

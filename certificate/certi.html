@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificate Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f2f2f2;
+    }
+    .form-container {
+      background: #fff;
+      padding: 20px;
+      max-width: 500px;
+      margin: 0 auto 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .form-container h2 {
+      text-align: center;
+    }
+    .form-container form label {
+      display: block;
+      margin: 10px 0;
+    }
+    .form-container form input[type="text"],
+    .form-container form input[type="date"],
+    .form-container form input[type="file"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    .form-container form button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .certificate-preview {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .certificate-box {
+      width: 794px;
+      height: 1123px;
+      padding: 40px;
+      background: white;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+      position: relative;
+    }
+    .logo {
+      width: 100px;
+    }
+    .header h1 {
+      margin: 10px 0 5px;
+      color: red;
+    }
+    .header h2 {
+      margin: 0;
+      font-family: "Old English Text MT", serif;
+      font-size: 32px;
+    }
+    .photo-box {
+      margin: 20px 0;
+    }
+    .photo-box img {
+      width: 120px;
+      height: 150px;
+      border: 2px solid #000;
+    }
+    #certStudentName {
+      font-size: 26px;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+    #certGrade,
+    #certCourse {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+    .footer {
+      position: absolute;
+      bottom: 40px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+    #downloadBtn {
+      display: block;
+      margin: 0 auto;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Certificate Input Form</h2>
+    <form id="certForm">
+      <label>Student Name: <input type="text" id="studentName" required /></label>
+      <label>Grade (%): <input type="text" id="grade" required /></label>
+      <label>Course Name: <input type="text" id="course" required /></label>
+      <label>Course Duration: <input type="text" id="duration" required /></label>
+      <label>Certificate Number: <input type="text" id="certNumber" required /></label>
+      <label>Issue Date: <input type="date" id="issueDate" required /></label>
+      <label>Upload Photo: <input type="file" id="photoUpload" accept="image/*" required /></label>
+      <button type="submit">Generate Certificate</button>
+    </form>
+  </div>
+
+  <div class="certificate-preview" id="certificate">
+    <div class="certificate-box">
+      <div class="header">
+        <img src="https://i.imgur.com/kVqUODz.png" alt="Logo" class="logo" />
+        <h1>S-Tech Computer Education</h1>
+        <h2>Certificate</h2>
+      </div>
+      <div class="photo-box">
+        <img id="previewPhoto" src="" alt="Student Photo" />
+      </div>
+      <p>This is to certify that,</p>
+      <h3 id="certStudentName">NAME</h3>
+      <p>has passed the prescribed examination with</p>
+      <h4 id="certGrade">GRADE</h4>
+      <p>and has been awarded the</p>
+      <h4 id="certCourse">COURSE NAME</h4>
+      <p>Duration: <span id="certDuration">DURATION</span></p>
+      <p>Certificate No: <span id="certNo">CERT#</span></p>
+      <p>Date: <span id="certDate">DATE</span></p>
+      <div class="footer">
+        <p>Authorized Signatory</p>
+      </div>
+    </div>
+  </div>
+
+  <button id="downloadBtn">Download PDF</button>
+
+  <script>
+    const form = document.getElementById("certForm");
+    const studentName = document.getElementById("studentName");
+    const grade = document.getElementById("grade");
+    const course = document.getElementById("course");
+    const duration = document.getElementById("duration");
+    const certNumber = document.getElementById("certNumber");
+    const issueDate = document.getElementById("issueDate");
+    const photoUpload = document.getElementById("photoUpload");
+
+    const certStudentName = document.getElementById("certStudentName");
+    const certGrade = document.getElementById("certGrade");
+    const certCourse = document.getElementById("certCourse");
+    const certDuration = document.getElementById("certDuration");
+    const certNo = document.getElementById("certNo");
+    const certDate = document.getElementById("certDate");
+    const previewPhoto = document.getElementById("previewPhoto");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      certStudentName.textContent = studentName.value;
+      certGrade.textContent = grade.value + "%";
+      certCourse.textContent = course.value;
+      certDuration.textContent = duration.value;
+      certNo.textContent = certNumber.value;
+      certDate.textContent = issueDate.value;
+
+      const file = photoUpload.files[0];
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        previewPhoto.src = e.target.result;
+      };
+      if (file) {
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const cert = document.getElementById("certificate");
+      html2canvas(cert).then((canvas) => {
+        const imgData = canvas.toDataURL("image/png");
+        const pdf = new jspdf.jsPDF("p", "pt", "a4");
+        pdf.addImage(imgData, "PNG", 20, 20, 555, 770);
+        pdf.save("certificate.pdf");
+      });
+    });
+  </script>
+</body>
+</html>

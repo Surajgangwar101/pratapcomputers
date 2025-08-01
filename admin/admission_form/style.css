@@ -1,0 +1,305 @@
+/* General Body Styles */
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(to right, #457b9d, #a8dadc); /* Gradient background */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    box-sizing: border-box;
+    color: #333;
+}
+
+/* Form Container */
+.form-container {
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    max-width: 1200px; /* Max width for landscape display */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Form Header */
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.institute-logo {
+    width: 100px;
+    height: auto;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 5px rgba(0,0,0,0.1));
+}
+
+.form-header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.5em;
+    color: #1d3557; /* Dark blue */
+    margin: 0 0 10px 0;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.institute-address {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.form-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8em;
+    color: #e63946; /* Red accent */
+    margin: 20px 0 0 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Form Sections */
+.form-section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.3em;
+    color: #457b9d; /* Blue accent */
+    margin-top: 30px;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #cceeff;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-section-title i {
+    color: #e63946; /* Red icon accent */
+}
+
+/* Form Groups and Layout */
+.admission-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* Space between form groups */
+}
+
+.form-group {
+    flex: 1 1 48%; /* Allows two columns in landscape, full width on small screens */
+    display: flex;
+    flex-direction: column;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%; /* Ensure form-row takes full width */
+}
+
+.form-row .form-group {
+    flex: 1 1 calc(50% - 10px); /* Adjust for gap in row */
+}
+
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95em;
+}
+
+.form-group label i {
+    color: #457b9d; /* Blue icon for labels */
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group input[type="number"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #457b9d;
+    box-shadow: 0 0 0 3px rgba(69, 123, 157, 0.2);
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical; /* Allow vertical resizing */
+}
+
+/* File Upload Specific Styles */
+.form-upload-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+    gap: 20px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.upload-group input[type="file"] {
+    background-color: #f8f8f8;
+    border: 1px dashed #a8dadc; /* Dashed border for file inputs */
+    padding: 15px;
+    cursor: pointer;
+}
+
+.upload-group input[type="file"]::file-selector-button {
+    background-color: #457b9d;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.upload-group input[type="file"]::file-selector-button:hover {
+    background-color: #1d3557;
+}
+
+.upload-group small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.85em;
+    color: #777;
+}
+
+/* Checkbox Style */
+.checkbox-group {
+    flex-direction: row; /* Keep checkbox and label in one row */
+    align-items: center;
+    flex: 1 1 100%; /* Take full width */
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto; /* Default size */
+    margin-right: 10px;
+    transform: scale(1.2); /* Slightly larger checkbox */
+}
+
+/* Submit Button */
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 15px 25px;
+    background-color: #e63946; /* Red accent */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.submit-btn:hover {
+    background-color: #c9303d;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(230, 57, 70, 0.4);
+}
+
+.submit-btn i {
+    font-size: 1.1em;
+}
+
+
+/* Responsive Adjustments for Mobile and Smaller Screens */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .form-container {
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .form-header h1 {
+        font-size: 1.8em;
+    }
+
+    .institute-address {
+        font-size: 0.8em;
+    }
+
+    .form-title {
+        font-size: 1.4em;
+    }
+
+    .form-section-title {
+        font-size: 1.1em;
+    }
+
+    .form-group,
+    .form-row .form-group {
+        flex: 1 1 100%; /* Stack elements vertically on small screens */
+        max-width: 100%; /* Ensure they take full width */
+    }
+
+    .form-row {
+        gap: 0; /* Remove gap in row on small screens */
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 10px 12px;
+    }
+
+    .form-group label {
+        font-size: 0.9em;
+    }
+
+    .form-upload-grid {
+        grid-template-columns: 1fr; /* Single column for uploads on mobile */
+    }
+
+    .submit-btn {
+        font-size: 1em;
+        padding: 12px 20px;
+    }
+}
+
+/* Adjustments for even smaller screens (e.g., old mobile phones) */
+@media (max-width: 480px) {
+    .form-header h1 {
+        font-size: 1.5em;
+    }
+    .form-title {
+        font-size: 1.2em;
+    }
+    .institute-logo {
+        width: 80px;
+    }
+}
